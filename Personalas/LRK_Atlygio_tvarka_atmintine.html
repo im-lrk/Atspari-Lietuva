@@ -49,6 +49,30 @@ b{font-weight:600}
 </header>
 
 <style>
+.tabbar{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:2px solid var(--line)}
+.tabbar .wrap{display:flex;gap:8px;flex-wrap:wrap;padding-block:10px}
+.tab{font:inherit;font-weight:600;font-size:1rem;min-height:48px;padding:8px 18px;border-radius:12px;border:2px solid var(--line);background:var(--bg);color:var(--ink);cursor:pointer}
+.tab[aria-selected=true]{background:var(--red);border-color:var(--red);color:#fff}
+.lead{font-size:1.1rem}
+.cards4{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,370px),1fr));gap:14px;margin:14px 0}
+.c4{background:var(--card);border-radius:14px;padding:16px 18px}
+.c4 h3{font-size:1.15rem;margin-bottom:.3em;color:var(--red)}
+.c4 p{margin:.2em 0 .6em}
+.c4 ul{margin:.3em 0;padding-left:1.2em}
+.c4 li{margin:.25em 0}
+.c4 small{display:block;color:var(--soft);font-size:.85rem;line-height:1.45;margin-top:8px}
+.src{font-size:.9rem;color:var(--soft)}
+.src a{color:inherit}
+.tag{display:inline-block;font-size:.8rem;font-weight:600;border-radius:6px;padding:0 8px;background:var(--hi);color:var(--ink);white-space:nowrap}
+.tag.ok{background:var(--ok)}
+</style>
+<nav class="tabbar" aria-label="Skiltys"><div class="wrap" role="tablist" id="tabs">
+ <button class="tab" role="tab" id="t-a" aria-controls="tab-a" aria-selected="true">Atmintinė</button>
+ <button class="tab" role="tab" id="t-b" aria-controls="tab-b" aria-selected="false" tabindex="-1">Veiksniai: ką sako ES ir LT</button>
+</div></nav>
+<div id="tab-a" role="tabpanel" aria-labelledby="t-a">
+
+<style>
 .route{padding-block:34px 10px}
 .route h2{font-size:1.5rem}
 .stops{list-style:none;padding:0;margin:18px 0 0;display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:0;position:relative}
@@ -247,6 +271,118 @@ ul.ok li::before{content:"";position:absolute;left:4px;top:.45em;width:16px;heig
  </tbody></table></div></details>
 </section>
 
+</div>
+<div id="tab-b" role="tabpanel" aria-labelledby="t-b" hidden>
+
+<section class="sec wrap" style="border-top:0">
+ <h2><span class="n">?</span>Iš kur atsirado 6 veiksniai</h2>
+ <p class="lead">Pareigybes vertiname ne savo nuožiūra. Veiksnius nustato <b>ES direktyva</b>, <b>Darbo kodeksas</b> ir <b>ES gairės</b>. Čia trumpai – ką jie sako.</p>
+ <div class="key">
+  <p><b>Vienodos vertės darbas</b> – darbas, kuris pagal objektyvius ir lyčiai neutralius kriterijus vertinamas taip pat, kaip kitas darbas.</p>
+  <p>Pareigybės gali būti <b>visai skirtingos</b> (pvz., buhalteris ir psichologas), bet jei jų vertė vienoda – jos patenka į <b>tą pačią grupę</b>.</p>
+ </div>
+</section>
+
+<section class="sec wrap">
+ <h2><span class="n">ES</span>Ką sako ES direktyva</h2>
+ <p>Direktyva (ES) 2023/970, 4 straipsnis. Pagrindinės mintys:</p>
+ <ul class="ok">
+  <li>Darbo vertė vertinama pagal <b>4 kriterijus</b>: įgūdžiai, pastangos, atsakomybė, darbo sąlygos. Jei reikia – galima pridėti kitų.</li>
+  <li>Kriterijai negali <b>nei tiesiogiai, nei netiesiogiai</b> remtis lytimi.</li>
+  <li><b>Minkštieji įgūdžiai</b> (bendravimas, darbas su žmonėmis) negali būti nuvertinti.</li>
+  <li>Kiekvienam kriterijui darbdavys suteikia <b>svorį</b> pagal tai, kiek jis svarbus darbui. Todėl mes turime svorius.</li>
+  <li>Kriterijai <b>derinami su darbuotojų atstovais</b>, jei jų yra.</li>
+ </ul>
+ <details><summary>Kodėl ES taip akcentuoja „lyčiai neutralu“</summary><div class="in">
+  <p>Direktyvoje paaiškinta: jei vertinimo sistema remiasi senais stereotipais, darbai, kuriuos dažniau dirba moterys, vertinami per žemai. Pavyzdžiui, rūpinimasis žmonėmis laikomas „natūraliu“, o ne įgūdžiu.</p>
+  <p>Lyčiai neutrali sistema padeda tokį <b>netiesioginį</b> nuvertinimą pamatyti ir ištaisyti.</p>
+ </div></details>
+ <details><summary>O kaip su patirtimi ir rezultatais?</summary><div class="in">
+  <p>Direktyva atskiria <b>pareigybės vertę</b> (kuri grupė) ir <b>darbuotojo kelią grupės viduje</b> (kuri zona).</p>
+  <p>Kelti algą grupės viduje galima pagal veiklos rezultatus, kompetencijų augimą ir stažą – svarbu, kad kriterijai būtų žinomi darbuotojams. Mūsų tvarkoje tai – <b>zonos I, II, III</b>.</p>
+ </div></details>
+</section>
+
+<section class="sec wrap">
+ <h2><span class="n">LT</span>Ką sako Lietuva</h2>
+ <p>Direktyva perkeliama į Darbo kodeksą. Valstybinė darbo inspekcija kriterijus paaiškina taip:</p>
+ <div class="cards4">
+  <div class="c4"><h3>Kvalifikacija</h3><p>Mažiausias išsilavinimas, žinios, įgūdžiai ir patirtis, kurių <b>objektyviai reikia pareigybei</b>.</p><small>Ne tai, ką turi darbuotojas, o ko reikia darbui.</small></div>
+  <div class="c4"><h3>Pastangos</h3><p>Kiek <b>fizinių, protinių ir emocinių</b> jėgų reikia ir kiek ilgai.</p></div>
+  <div class="c4"><h3>Atsakomybė</h3><p>Už darbo priemones, finansus, procesų kokybę, projektų rezultatus, žmones.</p></div>
+  <div class="c4"><h3>Darbo sąlygos</h3><p>Fizinė ir psichologinė aplinka darbo vietoje.</p></div>
+ </div>
+ <p>Darbo kodekso projekte tarp kriterijų aiškiai paminėti ir <b>minkštieji įgūdžiai</b> – bendravimas, darbas su žmonėmis.</p>
+</section>
+
+<section class="sec wrap">
+ <h2><span class="n">4</span>Iš ko susideda kiekvienas veiksnys</h2>
+ <p>Išsamiausiai tai aprašyta <b>ES lyčių lygybės instituto (EIGE) gairėse</b>. Kiekvienas veiksnys suskaidytas į dalis. Šalia – kur tai matyti mūsų metodikoje.</p>
+ <div class="cards4">
+  <div class="c4"><h3>Įgūdžiai</h3><ul>
+   <li>Žinios <span class="tag ok">Išsilavinimas, Patirtis</span></li>
+   <li>Bendravimas <span class="tag">Krūvis 2, Sudėtingumas</span></li>
+   <li>Problemų sprendimas <span class="tag ok">Sudėtingumas</span></li>
+   <li>Planavimas ir organizavimas <span class="tag ok">Sudėtingumas</span></li>
+   <li>Fiziniai įgūdžiai (tikslumas, rankų miklumas) <span class="tag">atskirai nevertinama</span></li>
+  </ul><small>Dažnai pamirštama: žinios, įgytos per patirtį ar bendruomeninį darbą; darbas su skirtingomis kultūromis ir kalbomis; gebėjimas nuraminti, išklausyti.</small></div>
+  <div class="c4"><h3>Atsakomybė</h3><ul>
+   <li>Už žmones <span class="tag ok">Atsakomybė 3–7</span></li>
+   <li>Už turtą ir įrangą <span class="tag ok">Atsakomybė 3</span></li>
+   <li>Už informaciją <span class="tag">iš dalies</span></li>
+   <li>Už finansus <span class="tag ok">Atsakomybė 3–6</span></li>
+  </ul><small>Dažnai pamirštama: atsakomybė už žmones <b>be formalaus pavaldumo</b> – pvz., savanorių vadovavimas, mentorystė; lėšų pritraukimas; konfidenciali informacija, pokalbiai, bylos.</small></div>
+  <div class="c4"><h3>Pastangos</h3><ul>
+   <li>Protinės <span class="tag ok">Krūvis 3</span></li>
+   <li>Emocinės <span class="tag ok">Krūvis 3</span></li>
+   <li>Fizinės <span class="tag ok">Krūvis 2</span></li>
+  </ul><small>Dažnai pamirštama: emocinė našta atsakant už kitų gerovę; nuolatinis budrumas; daug užduočių vienu metu esant spaudimui.</small></div>
+  <div class="c4"><h3>Darbo sąlygos</h3><ul>
+   <li>Aplinka: fizinė ir psichologinė <span class="tag ok">Darbo sąlygos 2</span></li>
+   <li>Darbo organizavimas: naktys, budėjimai, kelionės <span class="tag ok">Darbo sąlygos 2–3</span></li>
+  </ul><small>Dažnai pamirštama: psichologinė rizika, žodinis smurtas darbe su klientais; nuolatinis pasiekiamumas; darbas vienam.</small></div>
+ </div>
+ <p class="src"><span class="tag ok">žalia</span> – aiškiai įvertinta mūsų metodikoje; <span class="tag">geltona</span> – įvertinta netiesiogiai arba iš dalies.</p>
+ <details><summary>Visa lentelė: ES veiksnys → mūsų veiksnys</summary><div class="in scroll"><table style="min-width:560px">
+  <thead><tr><th>ES kriterijus</th><th>Mūsų veiksnys</th><th class="r">Svoris</th><th>Ką apima pas mus</th></tr></thead><tbody>
+  <tr><td>Įgūdžiai</td><td><b>Išsilavinimas</b></td><td class="r">15</td><td>Kokio išsilavinimo reikalauja nuostatai.</td></tr>
+  <tr><td>Įgūdžiai</td><td><b>Patirtis</b></td><td class="r">15</td><td>Kiek metų srities ar vadovaujamo darbo reikia.</td></tr>
+  <tr><td>Įgūdžiai</td><td><b>Darbo sudėtingumas</b></td><td class="r">25</td><td>Nuo pasikartojančių užduočių iki strateginių sprendimų; analizė, atstovavimas, derybos.</td></tr>
+  <tr><td>Pastangos</td><td><b>Krūvis</b></td><td class="r">10</td><td>Nuolatinis bendravimas, fizinis darbas; didelis emocinis arba protinis krūvis.</td></tr>
+  <tr><td>Atsakomybė</td><td><b>Atsakomybė</b></td><td class="r">30</td><td>Nuo savo užduočių iki visos organizacijos; savanoriai, finansai, padaliniai.</td></tr>
+  <tr><td>Darbo sąlygos</td><td><b>Darbo sąlygos</b></td><td class="r">10</td><td>Biuras; kelionės, renginiai; pamainos, budėjimai, parengtis reaguoti.</td></tr>
+ </tbody></table></div></details>
+</section>
+
+<section class="sec wrap">
+ <h2><span class="n">✓</span>Ką tai reiškia vertinant</h2>
+ <ul class="ok">
+  <li>Darbas su žmonėmis, savanoriais, krizės paliestais asmenimis – <b>tai įgūdis ir atsakomybė</b>, ne „natūrali“ savybė.</li>
+  <li>Savanorių koordinavimas yra <b>atsakomybė už žmones</b>, net jei nėra pavaldžių darbuotojų.</li>
+  <li>Vertiname tai, ko <b>reikia darbui</b>, ne tai, ką turi konkretus darbuotojas.</li>
+  <li>Jei nuostatuose šie dalykai neaprašyti, jų <b>neįvertinsime</b>. Todėl svarbu, kad nuostatai atitiktų realų darbą.</li>
+ </ul>
+ <details><summary>Kur mūsų metodiką verta patikslinti</summary><div class="in">
+  <p>Peržiūrint metodiką, siūloma aiškiau įrašyti į lygių aprašymus:</p>
+  <ul class="ok">
+   <li><b>Bendravimo įgūdžius</b> – dabar jie matomi tik per Krūvį ir Sudėtingumą.</li>
+   <li><b>Atsakomybę už informaciją</b> – darbą su jautriais asmens duomenimis (atvejo vadyba, psichologinė pagalba).</li>
+  </ul>
+ </div></details>
+</section>
+
+<section class="sec wrap">
+ <h2><span class="n">i</span>Šaltiniai</h2>
+ <ul class="src">
+  <li><a href="https://eur-lex.europa.eu/legal-content/LT/TXT/?uri=CELEX:32023L0970" target="_blank" rel="noopener">Direktyva (ES) 2023/970</a> – 4 straipsnis, 26, 31, 35 konstatuojamosios dalys.</li>
+  <li><a href="https://vva.lrv.lt/public/canonical/1773325602/2251/MK%20ES%20skaidraus%20atlygio%20direktyva_VDI_26-03-10.pdf" target="_blank" rel="noopener">VDI pristatymas „ES skaidraus atlygio direktyva“</a> (2026-03-10).</li>
+  <li><a href="https://eige.europa.eu/sites/default/files/documents/factor-and-subfactor-plan_0.pdf" target="_blank" rel="noopener">EIGE: veiksnių ir paveiksnių planas</a> – ES gairės lyčiai neutraliam pareigybių vertinimui.</li>
+  <li><a href="https://eige.europa.eu/gender-mainstreaming/toolkits/gender-neutral-job-evaluation" target="_blank" rel="noopener">EIGE įrankių rinkinys</a> pareigybių vertinimui.</li>
+ </ul>
+</section>
+
+</div>
+
 <style>
 .end{background:var(--red);color:#fff;padding:30px 0;margin-top:10px}
 .end h2{font-size:1.4rem}
@@ -268,7 +404,8 @@ ul.ok li::before{content:"";position:absolute;left:4px;top:.45em;width:16px;heig
 
 <script>
 {
-const D={"fac":[{"n":"Išsilavinimas","es":"Įgūdžiai","w":15,"l":["Išsilavinimo reikalavimų nėra arba nenurodyta","Vidurinis arba specialusis vidurinis","Aukštesnysis arba aukštasis (bet kurios srities), arba studijuoja","Aukštasis konkrečios srities (teisė, apskaita, socialiniai mokslai, komunikacija ir pan.)","Aukštasis universitetinis konkrečios profesijos (magistras, psichologas, socialinis darbuotojas) ARBA aukštasis + nuostatuose reikalaujamos žinios 3 ir daugiau skirtingų profesinių sričių (pvz., duomenų mokslas, teisė, andragogika)"]},{"n":"Patirtis","es":"Įgūdžiai","w":15,"l":["Nereikalaujama","Reikalaujama, bet trukmė nenurodyta, arba iki 1 m.","1–2 metai","3–4 metai srities, arba srities patirtis + ≥1 m. vadovaujamo darbo","≥5 metai srities, arba ≥2 m. vadovaujamo darbo + srities patirtis"]},{"n":"Sudėtingumas","es":"Įgūdžiai","w":25,"l":["Paprastos, pasikartojančios užduotys pagal nustatytą tvarką","Standartinės užduotys, kai kurie savarankiški sprendimai","Savarankiškas profesinis darbas su atvejais, teisės aktų taikymas, veiklų koordinavimas","Sudėtinga analizė, sistemų ar programų kūrimas, atstovavimas institucijose, programos / skyriaus valdymas","Strateginis planavimas organizacijos ar departamento mastu, derybos, sprendimai dėl krypties"]},{"n":"Krūvis","es":"Pastangos","w":10,"l":["Įprastas krūvis","Nuolatinis bendravimas su klientais, rėmėjais, partneriais arba fizinis darbas","Didelis emocinis krūvis (krizės paliesti, pažeidžiami asmenys, konfliktai) ARBA didelis protinis krūvis (nuolatinis darbas su visais organizacijos padaliniais, daugybe suinteresuotų šalių ir jų procesų)"]},{"n":"Atsakomybė","es":"Atsakomybė","w":30,"l":["Už savo užduotis","Už savo darbo sritį, klientų atvejus ar asmenų saugumą","Koordinuoja veiklas, savanorius ar procesą; atsako už finansinių duomenų teisingumą ar ūkinę veiklą","Organizacijos masto funkcija arba programa / projektų portfelis ir biudžetas, be nuolatinių pavaldžių darbuotojų","Vadovauja skyriui, regionui ar programai su pavaldžiais darbuotojais ARBA atsako už organizacijos masto pokyčius, kuriuos įgyvendina per kitus padalinius be tiesioginio pavaldumo","Vadovauja departamentui arba padaliniui, kuriame yra žemesnio lygio vadovų; organizacijos masto finansų atsakomybė","Vadovauja visai organizacijai"]},{"n":"Darbo sąlygos","es":"Darbo sąlygos","w":10,"l":["Įprasta biuro aplinka","Dažnas darbas ne biure (kelionės, institucijos, renginiai) arba nepalankūs veiksniai (cheminės medžiagos, fizinis krūvis)","Pamaininis / naktinis darbas, budėjimai arba parengtis reaguoti į ekstremaliąsias situacijas"]}],"pos":[["Akademijos mokymų koordinatorius","G4",320],["Akademijos veiklų koordinatorius","G3",275],["Apskaitininkas","G3",290],["Atsparios Lietuvos programos vadovas","G5",365],["Atvejo vadybos skyriaus vadovas","G6",410],["Bendruomenių įtraukimo skyriaus vadovas","G6",410],["Bendruomenių įtraukimo specialistas","G2",235],["Budėtojas","G2",215],["Buhalteris","G4",305],["Darbo užmokesčio buhalteris","G4",305],["Duomenų valdymo vadovas","G7",460],["Generalinis sekretorius","G7",520],["Individualių rėmėjų pritraukimo skyriaus vadovas","G5",370],["Integracijos atvejo vadybininkas","G3",260],["Integracijos veiklų koordinatorius","G3",290],["Jaunesnysis teisininkas","G3",250],["Jaunimo programos vadovas","G4",335],["Komunikacijos ir marketingo departamento vadovas","G7",470],["Komunikacijos projektų vadovas","G5",370],["Krizių ir ekstremalių situacijų valdymo departamento vadovas","G7",490],["Lėšų pritraukimo departamento vadovas","G7",455],["Lėšų pritraukimo vadybininkas","G2",230],["Lėšų pritraukimo veiklos koordinatorius","G4",315],["Marketingo ir turinio projektų specialistas","G3",270],["Migracijos programos vadovas","G6",425],["Nakvynės namų vadovas","G5",375],["Operacinės parengties (OP) koordinatorius","G4",345],["PM koordinatorius","G4",335],["PVP koordinatorius","G4",335],["Pasirengimo specialistas","G3",290],["Patarėjas tarptautinės humanitarinės teisės klausimais","G5",375],["Pedagogas","G3",265],["Pirmos pagalbos instruktorius","G3",250],["Programų departamento vadovas","G7",480],["Projektų koordinatorius","G3",275],["Projektų skyriaus vadovas","G6",400],["Psichikos sveikatos programos vadovas","G5",395],["Psichologas","G4",345],["Psichologas darbuotojams","G4",305],["Regiono skyriaus vadovas","G6",410],["Rėmėjų išlaikymo vadybininkas","G2",230],["Savanorių koordinatorius","G3",280],["Savanorystės projektų vadovas","G5",365],["Sistemų projektų vadovas","G5",355],["Skyriaus vadovas","G5",350],["Socialinis darbuotojas","G4",305],["Socialinis konsultantas","G3",250],["Socialinis pedagogas","G3",295],["Stebėtojas","G3",285],["Strateginio reagavimo ir partnerysčių vadovas","G5",370],["Tarpkultūrinis mediatorius","G3",260],["Tinklo departamento vadovas","G7",480],["Tinklo procesų koordinatorius","G3",285],["Užimtumo atvejo vadybininkas","G3",260],["Valytojas","G1",125],["Veiklų koordinatorius","G2",230],["Verslo paramos vadovas","G5",370],["Verslo partnerysčių projektų vadovas","G5",350],["Vyresnysis teisininkas","G5",375],["Vyriausiasis buhalteris","G7",475],["Šeimos ryšių atkūrimo koordinatorius","G3",290],["Ūkvedys-budėtojas","G2",235],["Žmogiškųjų išteklių specialistas","G3",270],["Žmogiškųjų išteklių vadovas","G7",455]],"rng":[["G1",1245,1430],["G2",1440,1760],["G3",1720,2180],["G4",2020,2580],["G5",2290,2910],["G6",2550,3250],["G7",3230,4370]]};
+const D={"fac":[{"n":"Išsilavinimas","es":"Įgūdžiai","w":15,"l":["Išsilavinimo reikalavimų nėra arba nenurodyta","Vidurinis arba specialusis vidurinis","Aukštesnysis arba aukštasis (bet kurios srities), arba studijuoja","Aukštasis konkrečios srities (teisė, apskaita, socialiniai mokslai, komunikacija ir pan.)","Aukštasis universitetinis konkrečios profesijos (magistras, psichologas, socialinis darbuotojas) ARBA aukštasis + nuostatuose reikalaujamos žinios 3 ir daugiau skirtingų profesinių sričių (pvz., duomenų mokslas, teisė, andragogika)"]},{"n":"Patirtis","es":"Įgūdžiai","w":15,"l":["Nereikalaujama","Reikalaujama, bet trukmė nenurodyta, arba iki 1 m.","1–2 metai","3–4 metai srities, arba srities patirtis + ≥1 m. vadovaujamo darbo","≥5 metai srities, arba ≥2 m. vadovaujamo darbo + srities patirtis"]},{"n":"Sudėtingumas","es":"Įgūdžiai","w":25,"l":["Paprastos, pasikartojančios užduotys pagal nustatytą tvarką","Standartinės užduotys, kai kurie savarankiški sprendimai","Savarankiškas profesinis darbas su atvejais, teisės aktų taikymas, veiklų koordinavimas","Sudėtinga analizė, sistemų ar programų kūrimas, atstovavimas institucijose, programos / skyriaus valdymas","Strateginis planavimas organizacijos ar departamento mastu, derybos, sprendimai dėl krypties"]},{"n":"Krūvis","es":"Pastangos","w":10,"l":["Įprastas krūvis","Nuolatinis bendravimas su klientais, rėmėjais, partneriais arba fizinis darbas","Didelis emocinis krūvis (krizės paliesti, pažeidžiami asmenys, konfliktai) ARBA didelis protinis krūvis (nuolatinis darbas su visais organizacijos padaliniais, daugybe suinteresuotų šalių ir jų procesų)"]},{"n":"Atsakomybė","es":"Atsakomybė","w":30,"l":["Už savo užduotis","Už savo darbo sritį, klientų atvejus ar asmenų saugumą","Koordinuoja veiklas, savanorius ar procesą; atsako už finansinių duomenų teisingumą ar ūkinę veiklą","Organizacijos masto funkcija arba programa / projektų portfelis ir biudžetas, be nuolatinių pavaldžių darbuotojų","Vadovauja skyriui, regionui ar programai su pavaldžiais darbuotojais ARBA atsako už organizacijos masto pokyčius, kuriuos įgyvendina per kitus padalinius be tiesioginio pavaldumo","Vadovauja departamentui arba padaliniui, kuriame yra žemesnio lygio vadovų; organizacijos masto finansų atsakomybė","Vadovauja visai organizacijai"]},{"n":"Darbo sąlygos","es":"Darbo sąlygos","w":10,"l":["Įprasta biuro aplinka","Dažnas darbas ne biure (kelionės, institucijos, renginiai) arba nepalankūs veiksniai (cheminės medžiagos, fizinis krūvis)","Pamaininis / naktinis darbas, budėjimai arba parengtis reaguoti į ekstremaliąsias situacijas"]}],"pos":[["Akademijos mokymų koordinatorius","G4",320],["Akademijos veiklų koordinatorius","G3",275],["Apskaitininkas","G3",290],["Atsparios Lietuvos programos vadovas","G5",365],["Atvejo vadybos skyriaus vadovas","G6",410],["Bendruomenių įtraukimo skyriaus vadovas","G6",410],["Bendruomenių įtraukimo specialistas","G2",235],["Budėtojas","G2",215],["Buhalteris","G4",305],["Darbo užmokesčio buhalteris","G4",305],["Duomenų valdymo vadovas","G7",460],["Generalinis sekretorius","G7",520],["Individualių rėmėjų pritraukimo skyriaus vadovas","G5",370],["Integracijos atvejo vadybininkas","G3",260],["Integracijos veiklų koordinatorius","G3",290],["Jaunesnysis teisininkas","G3",250],["Jaunimo programos vadovas","G4",335],["Komunikacijos ir marketingo departamento vadovas","G7",470],["Komunikacijos projektų vadovas","G5",370],["Krizių ir ekstremalių situacijų valdymo departamento vadovas","G7",490],["Lėšų pritraukimo departamento vadovas","G7",455],["Lėšų pritraukimo vadybininkas","G2",230],["Lėšų pritraukimo veiklos koordinatorius","G4",315],["Marketingo ir turinio projektų specialistas","G3",270],["Migracijos programos vadovas","G6",425],["Nakvynės namų vadovas","G5",375],["Operacinės parengties (OP) koordinatorius","G4",345],["PM koordinatorius","G4",335],["PVP koordinatorius","G4",335],["Pasirengimo specialistas","G3",290],["Patarėjas tarptautinės humanitarinės teisės klausimais","G5",375],["Pedagogas","G3",265],["Pirmos pagalbos instruktorius","G3",250],["Programų departamento vadovas","G7",480],["Projektų koordinatorius","G3",275],["Projektų skyriaus vadovas","G6",400],["Psichikos sveikatos programos vadovas","G5",395],["Psichologas","G4",345],["Psichologas darbuotojams","G4",305],["Regiono skyriaus vadovas","G6",410],["Rėmėjų išlaikymo vadybininkas","G2",230],["Savanorių koordinatorius","G3",280],["Savanorystės projektų vadovas","G5",365],["Sistemų projektų vadovas","G5",355],["Skyriaus vadovas","G5",350],["Socialinis darbuotojas","G4",305],["Socialinis konsultantas","G3",250],["Socialinis pedagogas","G3",295],["Stebėtojas","G3",285],["Strateginio reagavimo ir partnerysčių vadovas","G5",370],["Tarpkultūrinis mediatorius","G3",260],["Tinklo departamento vadovas","G7",480],["Tinklo procesų koordinatorius","G3",285],["Užimtumo atvejo vadybininkas","G3",260],["Valytojas","G1",125],["Veiklų koordinatorius","G2",230],["Verslo paramos vadovas","G5",370],["Verslo partnerysčių projektų vadovas","G5",350],["Vyresnysis teisininkas","G5",375],["Vyriausiasis buhalteris","G7",475],["Šeimos ryšių atkūrimo koordinatorius","G3",290],["Ūkvedys-budėtojas","G2",235],["Žmogiškųjų išteklių specialistas","G3",270],["Žmogiškųjų išteklių vadovas","G7",455]],"rng":[["G1",1245,1430],["G2",1440,1760],["G3",1720,2180],["G4",2020,2580],["G5",2290,2910],["G6",2550,3250],["G7",3230,4370]]}
+;
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const eur=n=>n.toLocaleString('lt-LT').replace(/\s/g,' ')+' €';
 const GB=[['G1',0,199],['G2',200,249],['G3',250,299],['G4',300,349],['G5',350,399],['G6',400,449],['G7',450,545]];
@@ -305,6 +442,14 @@ const g3=D.rng.find(x=>x[0]==='G3');const z3=zones(g3);
 document.getElementById('g3e').innerHTML=`<span>${eur(z3[0])}</span><span>${eur(z3[1])}</span><span>${eur(z3[2])}</span><span>${eur(z3[3])}</span>`;
 document.getElementById('rt').innerHTML='<table><thead><tr><th>Grupė</th><th class="r">I zona</th><th class="r">II zona</th><th class="r">III zona</th></tr></thead><tbody>'+D.rng.map(r=>{const z=zones(r);return `<tr><td><b>${r[0]}</b></td><td class="r">${eur(z[0])} – ${eur(z[1])}</td><td class="r">${eur(z[1])} – ${eur(z[2])}</td><td class="r">${eur(z[2])} – ${eur(z[3])}</td></tr>`}).join('')+'</tbody></table><p style="font-size:.9rem;color:var(--soft)">Visam etatui, bruto. Dirbant ne visą etatą – proporcingai.</p>';
 }
+
+// tabs
+{const tabs=[...document.querySelectorAll('[role=tab]')];
+const show=(id,focus)=>{tabs.forEach(b=>{const on=b.id===id;b.setAttribute('aria-selected',on);b.tabIndex=on?0:-1;document.getElementById(b.getAttribute('aria-controls')).hidden=!on;if(on&&focus)b.focus()});};
+tabs.forEach((b,i)=>{b.addEventListener('click',()=>{show(b.id);history.replaceState(null,'',b.id==='t-b'?'#veiksniai':location.pathname);window.scrollTo(0,document.querySelector('.tabbar').offsetTop)});
+b.addEventListener('keydown',e=>{if(e.key==='ArrowRight'||e.key==='ArrowLeft'){e.preventDefault();const n=tabs[(i+(e.key==='ArrowRight'?1:-1)+tabs.length)%tabs.length];show(n.id,true)}})});
+const goA=()=>show('t-a');document.querySelectorAll('#tab-a a[href^="#"]').forEach(a=>a.addEventListener('click',goA));
+if(location.hash==='#veiksniai')show('t-b');}
 </script>
 </body>
 </html>
