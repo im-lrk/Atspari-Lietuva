@@ -126,6 +126,11 @@ ul.ok li::before{content:"";position:absolute;left:4px;top:.45em;width:16px;heig
 .wbar i{display:block;height:22px;border-radius:6px;background:var(--red)}
 .wbar em{font-style:normal;color:var(--soft);font-size:.85rem;display:block;line-height:1.2}
 .wbar .r{text-align:right;font-weight:600;white-space:nowrap}
+.whead{display:grid;grid-template-columns:minmax(0,9em) minmax(0,1fr) 3.2em;gap:10px;margin:14px 0 4px;font-weight:700;font-size:.85rem;color:var(--soft);border-bottom:2px solid var(--line);padding-bottom:4px}
+.whead span:last-child{text-align:right}
+.segrow{display:flex;gap:12px 20px;align-items:center;flex-wrap:wrap}
+.pts{font-variant-numeric:tabular-nums;white-space:nowrap;font-size:1rem}
+.pts b{color:var(--red);font-size:1.25rem}
 .calc{background:var(--card);border-radius:14px;padding:16px;margin-top:10px}
 .fct{border:0;padding:12px 0;margin:0;border-bottom:2px solid var(--line)}
 .fct legend{font-weight:600;padding:0;margin-bottom:6px}
@@ -138,7 +143,7 @@ ul.ok li::before{content:"";position:absolute;left:4px;top:.45em;width:16px;heig
 .desc{margin:8px 0 0;font-size:.95rem;line-height:1.55;max-width:none}
 .res{display:flex;flex-wrap:wrap;gap:16px;align-items:baseline;margin-top:12px;padding-top:12px;border-top:2px solid var(--line)}
 .res strong{font-size:clamp(30px,5vw,40px);color:var(--red);line-height:1}
-@media(max-width:520px){.wbar{grid-template-columns:minmax(0,7em) minmax(0,1fr) 2.6em}}
+@media(max-width:520px){.wbar,.whead{grid-template-columns:minmax(0,7em) minmax(0,1fr) 2.6em}}
 </style>
 <section class="sec wrap" id="s2">
  <h2><span class="n">2</span>Taškai</h2>
@@ -274,14 +279,14 @@ const zones=r=>{const s=(r[2]-r[1])/3;return[r[1],r10(r[1]+s),r10(r[1]+2*s),r[2]
 
 // weights
 const maxW=Math.max(...D.fac.map(f=>f.w));
-document.getElementById('wb').innerHTML=D.fac.map(f=>`<div class="wbar"><span>${esc(f.n)}<em>${esc(f.es)}</em></span><i style="width:${f.w/maxW*100}%"></i><span class="r">${f.w}</span></div>`).join('')+'<p style="font-size:.9rem;color:var(--soft);margin:6px 0 0">Skaičius – veiksnio svoris. Daugiausia sveria atsakomybė ir darbo sudėtingumas.</p>';
+document.getElementById('wb').innerHTML='<div class="whead"><span>Veiksnys</span><span></span><span>Svoris</span></div>'+D.fac.map(f=>`<div class="wbar"><span>${esc(f.n)}<em>${esc(f.es)}</em></span><i style="width:${f.w/maxW*100}%"></i><span class="r">${f.w}</span></div>`).join('')+'<p style="font-size:.9rem;color:var(--soft);margin:6px 0 0">Svoris rodo, kiek veiksnys svarbus. Daugiausia sveria atsakomybė ir darbo sudėtingumas.</p>';
 
 // calculator
 const calc=document.getElementById('calc');
 const def=[3,3,3,2,3,1];
-calc.innerHTML=D.fac.map((f,i)=>`<fieldset class="fct"><legend>${esc(f.n)} <small style="font-weight:400;color:var(--soft)">(svoris ${f.w})</small></legend><div class="seg">${f.l.map((t,j)=>`<label><input type="radio" name="c${i}" id="c${i}_${j+1}" value="${j+1}"${j+1===def[i]?' checked':''}><span>${j+1}</span></label>`).join('')}</div><p class="desc" id="d${i}"></p></fieldset>`).join('')+'<div class="res" aria-live="polite"><strong id="cp"></strong><span id="cg"></span></div>';
+calc.innerHTML=D.fac.map((f,i)=>`<fieldset class="fct"><legend>${esc(f.n)} <small style="font-weight:400;color:var(--soft)">(svoris ${f.w})</small></legend><div class="segrow"><div class="seg">${f.l.map((t,j)=>`<label><input type="radio" name="c${i}" id="c${i}_${j+1}" value="${j+1}"${j+1===def[i]?' checked':''}><span>${j+1}</span></label>`).join('')}</div><span class="pts" id="p${i}"></span></div><p class="desc" id="d${i}"></p></fieldset>`).join('')+'<div class="res" aria-live="polite"><span>Iš viso:</span><span id="cs" class="pts"></span><strong id="cp"></strong><span id="cg"></span></div>';
 const val=i=>+calc.querySelector(`input[name="c${i}"]:checked`).value;
-const upd=()=>{D.fac.forEach((f,i)=>{document.getElementById('d'+i).textContent=f.l[val(i)-1]});const p=D.fac.reduce((s,f,i)=>s+f.w*val(i),0);document.getElementById('cp').textContent=p+' tšk.';const g=grp(p);const r=D.rng.find(x=>x[0]===g);document.getElementById('cg').textContent=`→ ${g}, rėžis ${eur(r[1])} – ${eur(r[2])}`};
+const upd=()=>{D.fac.forEach((f,i)=>{document.getElementById('d'+i).textContent=f.l[val(i)-1];document.getElementById('p'+i).innerHTML=`lygis ${val(i)} × svoris ${f.w} = <b>${val(i)*f.w}</b> tšk.`});const p=D.fac.reduce((s,f,i)=>s+f.w*val(i),0);document.getElementById('cs').textContent=D.fac.map((f,i)=>f.w*val(i)).join(' + ')+' =';document.getElementById('cp').textContent=p+' tšk.';const g=grp(p);const r=D.rng.find(x=>x[0]===g);document.getElementById('cg').textContent=`→ ${g}, rėžis ${eur(r[1])} – ${eur(r[2])}`};
 calc.addEventListener('change',upd);upd();
 
 // methodology
