@@ -1,0 +1,569 @@
+<!DOCTYPE html>
+<html lang="lt">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Atlygio tvarka trumpai</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Lexend:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE everyday-work: ramus, aiškus atmintinės tonas kolegoms, pritaikytas disleksijai ir dėmesio sutrikimui
+   IDEA kelias nuo pareigybės iki algos – kaip maršruto stotelės, po vieną mintį kiekvienoje
+   PICTURE didelis maršrutas: pareigybė → taškai → grupė → rėžis → zona → DU
+   COLOUR baltas pagrindas, LRK raudona juosta, švelniai rausvos kortelės; zonos: rausva / žalia / geltona
+   TYPE Lexend visur, 18px tekstas, 1.7 tarpai, lygiuota kairėn
+   LAYOUT viena kolona iki 860px; skaičiuoklės ir lentelės atsidaro mygtuku */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#171214);--ink:light-dark(#1d1b1c,#f3eeef);--soft:light-dark(#5b5557,#c9c0c3);--red:light-dark(#d50f1b,#ff5a63);--card:light-dark(#fdf0f0,#271c1f);--line:light-dark(#efd6d6,#3c2c30);--lo:light-dark(#fbd9cc,#5a2f24);--ok:light-dark(#d4ecd0,#1f4527);--hi:light-dark(#fbeab2,#4f4316);--fs:18px}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{font-size:var(--fs);scroll-padding-top:70px}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 1rem/1.7 Lexend,"Atkinson Hyperlegible",Verdana,sans-serif;letter-spacing:.01em;word-spacing:.05em;overflow-x:clip}
+h1,h2,h3{font-weight:700;line-height:1.2;letter-spacing:0;margin:0 0 .5em;text-wrap:balance}
+p,li{max-width:62ch}
+b{font-weight:600}
+.wrap{max-width:860px;margin:0 auto;padding:0 max(16px,5vw)}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+.top{background:var(--red);color:#fff;padding:18px 0 20px}
+.top .wrap{display:flex;justify-content:space-between;align-items:center;gap:12px 24px;flex-wrap:wrap}
+.top h1{font-size:clamp(26px,4vw,38px);margin:0 0 .15em}
+.top p{margin:0;font-size:1rem;max-width:44ch}
+.side{display:flex;flex-direction:column;align-items:flex-end;gap:8px}
+.draft{display:inline-block;background:#fff2;border:1px solid #fff8;border-radius:8px;padding:2px 10px;font-size:14px;white-space:nowrap}
+@media(max-width:560px){.side{flex-direction:row;align-items:center;flex-wrap:wrap}}
+</style>
+<header class="top">
+ <div class="wrap">
+  <div>
+   <h1>Atlygio tvarka – trumpai</h1>
+   <p>Kaip LRK nustatoma alga nuo 2027 m. sausio 1 d. Skaitymo laikas – apie 5 min.</p>
+  </div>
+  <div class="side">
+   <div class="draft">Projektas II · 2026-12-07</div>
+  </div>
+ </div>
+</header>
+
+<style>
+.tabbar{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:2px solid var(--line)}
+.tabbar .wrap{display:flex;gap:8px;flex-wrap:wrap;padding-block:10px}
+.tab{font:inherit;font-weight:600;font-size:1rem;min-height:48px;padding:8px 18px;border-radius:12px;border:2px solid var(--line);background:var(--bg);color:var(--ink);cursor:pointer}
+.tab[aria-selected=true]{background:var(--red);border-color:var(--red);color:#fff}
+.lead{font-size:1.1rem}
+.cards4{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,370px),1fr));gap:14px;margin:14px 0}
+.c4{background:var(--card);border-radius:14px;padding:16px 18px}
+.c4 h3{font-size:1.15rem;margin-bottom:.3em;color:var(--red)}
+.c4 p{margin:.2em 0 .6em}
+.c4 ul{margin:.3em 0;padding-left:1.2em}
+.c4 li{margin:.25em 0}
+.c4 small{display:block;color:var(--soft);font-size:.85rem;line-height:1.45;margin-top:8px}
+.src{font-size:.9rem;color:var(--soft)}
+.src a{color:inherit}
+.tag{display:inline-block;font-size:.8rem;font-weight:600;border-radius:6px;padding:0 8px;background:var(--hi);color:var(--ink);white-space:nowrap}
+.tag.ok{background:var(--ok)}
+</style>
+<nav class="tabbar" aria-label="Skiltys"><div class="wrap" role="tablist" id="tabs">
+ <button class="tab" role="tab" id="t-a" aria-controls="tab-a" aria-selected="true">Atmintinė</button>
+ <button class="tab" role="tab" id="t-b" aria-controls="tab-b" aria-selected="false" tabindex="-1">Veiksniai: ką sako ES ir LT</button>
+ <button class="tab" role="tab" id="t-c" aria-controls="tab-c" aria-selected="false" tabindex="-1">Svoriai: kaip parenkami</button>
+</div></nav>
+<div id="tab-a" role="tabpanel" aria-labelledby="t-a">
+
+<style>
+.route{padding-block:34px 10px}
+.route h2{font-size:1.5rem}
+.stops{list-style:none;padding:0;margin:18px 0 0;display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:0;position:relative}
+.stops::before{content:"";position:absolute;left:8%;right:8%;top:30px;height:8px;border-radius:8px;background:var(--line)}
+.stops li{position:relative;text-align:center;padding:0 4px;max-width:none}
+.stops a{color:inherit;text-decoration:none;display:block}
+.dot{width:60px;height:60px;border-radius:50%;margin:0 auto 10px;display:grid;place-items:center;background:var(--bg);border:6px solid var(--red);font-weight:700;font-size:20px;color:var(--red)}
+.stops li:last-child .dot{background:var(--red);color:#fff}
+.stops b{display:block;font-size:1rem}
+.stops small{display:block;color:var(--soft);font-size:14px;line-height:1.35}
+@media(max-width:640px){.stops{grid-template-columns:1fr;gap:6px}.stops::before{left:29px;right:auto;top:20px;bottom:20px;width:8px;height:auto}.stops li{text-align:left}.stops a{display:grid;grid-template-columns:60px 1fr;gap:14px;align-items:center}.dot{margin:0}}
+</style>
+<section class="route wrap" aria-labelledby="r-h">
+ <h2 id="r-h">Kelias nuo pareigybės iki algos</h2>
+ <p>Viskas remiasi viena mintimi: <b>vertiname pareigybę, ne žmogų</b>. Spauskite stotelę, kad nušoktumėte prie jos.</p>
+ <ol class="stops">
+  <li><a href="#s1"><span class="dot">1</span><span><b>Pareigybė</b><small>pagal pareiginius nuostatus</small></span></a></li>
+  <li><a href="#s2"><span class="dot">2</span><span><b>Taškai</b><small>6 veiksniai, iki 440</small></span></a></li>
+  <li><a href="#s3"><span class="dot">3</span><span><b>Grupė</b><small>G1–G7</small></span></a></li>
+  <li><a href="#s4"><span class="dot">4</span><span><b>Rėžis</b><small>nuo–iki grupei</small></span></a></li>
+  <li><a href="#s5"><span class="dot">5</span><span><b>Zona</b><small>I, II arba III</small></span></a></li>
+  <li><a href="#s6"><span class="dot">€</span><span><b>Alga</b><small>pagrįsta ir užrašyta</small></span></a></li>
+ </ol>
+</section>
+
+<style>
+.sec{padding-block:30px;border-top:2px solid var(--line)}
+.sec h2{font-size:1.45rem;display:flex;gap:12px;align-items:center}
+.n{flex:none;width:40px;height:40px;border-radius:50%;background:var(--red);color:#fff;display:grid;place-items:center;font-size:18px}
+.key{background:var(--card);border-radius:14px;padding:16px 20px;margin:14px 0}
+.key p{margin:.2em 0}
+.facts{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,210px),1fr));gap:12px;margin:14px 0}
+.fact{background:var(--card);border-radius:14px;padding:16px}
+.fact strong{display:block;font-size:clamp(28px,4vw,36px);color:var(--red);line-height:1.1;white-space:nowrap}
+.fact span{font-size:.95rem}
+details{margin:14px 0;border:2px solid var(--line);border-radius:14px}
+summary{cursor:pointer;list-style:none;min-height:48px;padding:10px 16px;font-weight:600;display:flex;align-items:center;gap:10px;border-radius:12px}
+summary::-webkit-details-marker{display:none}
+summary::before{content:"+";width:28px;height:28px;flex:none;border-radius:50%;background:var(--red);color:#fff;display:grid;place-items:center;font-weight:700}
+details[open] summary::before{content:"−"}
+summary:focus-visible,button:focus-visible,select:focus-visible,input:focus-visible,a:focus-visible{outline:3px solid #1b6ef3;outline-offset:2px}
+.in{padding:4px 16px 16px}
+.scroll{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:.88rem;line-height:1.45}
+th,td{text-align:left;padding:8px 10px;border-bottom:1px solid var(--line);vertical-align:top}
+th{background:var(--card)}
+td.r,th.r{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
+ul.ok{padding-left:0;list-style:none}
+ul.ok li{position:relative;padding-left:34px;margin:.5em 0}
+ul.ok li::before{content:"";position:absolute;left:4px;top:.45em;width:16px;height:16px;border-radius:4px;background:var(--red)}
+</style>
+
+<section class="sec wrap" id="s0">
+ <h2><span class="n">!</span>Kodėl keičiamės</h2>
+ <p>ES direktyva ir Darbo kodeksas reikalauja: <b>už vienodos vertės darbą – vienodas atlygis</b>, ir darbdavys turi tai galėti parodyti.</p>
+ <div class="facts">
+  <div class="fact"><strong>2027-01-01</strong><span>veikia nauja atlygio sistema</span></div>
+  <div class="fact"><strong>5 %</strong><span>moterų ir vyrų DU skirtumas grupėje, kurį reikia pagrįsti arba ištaisyti</span></div>
+  <div class="fact"><strong>2 mėn.</strong><span>per tiek atsakome darbuotojui, paprašiusiam informacijos apie DU</span></div>
+ </div>
+</section>
+
+<section class="sec wrap" id="s1">
+ <h2><span class="n">1</span>Pareigybė</h2>
+ <div class="key"><p><b>Pareiginiai nuostatai = atlygio pagrindas.</b></p><p>Jei nuostatai neatspindi realaus darbo – taisome nuostatus. Ne tam, kad pateisintume esamą algą.</p></div>
+ <ul class="ok">
+  <li>Nauja pareigybė įvertinama <b>prieš</b> skelbiant atranką.</li>
+  <li>Pasikeitė funkcijos – vadovas atnaujina nuostatus ir prašo įvertinti iš naujo.</li>
+  <li>Vertina ŽI skyrius su vadovu, svarsto Vadovų komitetas, tvirtina generalinė sekretorė.</li>
+ </ul>
+</section>
+
+<style>
+.wbar{display:grid;grid-template-columns:minmax(0,9em) minmax(0,1fr) 3.2em;gap:10px;align-items:center;margin:8px 0}
+.wbar i{display:block;height:22px;border-radius:6px;background:var(--red)}
+.wbar em{font-style:normal;color:var(--soft);font-size:.85rem;display:block;line-height:1.2}
+.wbar .r{text-align:right;font-weight:600;white-space:nowrap}
+.whead{display:grid;grid-template-columns:minmax(0,9em) minmax(0,1fr) 3.2em;gap:10px;margin:14px 0 4px;font-weight:700;font-size:.85rem;color:var(--soft);border-bottom:2px solid var(--line);padding-bottom:4px}
+.whead span:last-child{text-align:right}
+.segrow{display:flex;gap:12px 20px;align-items:center;flex-wrap:wrap}
+.pts{font-variant-numeric:tabular-nums;white-space:nowrap;font-size:1rem}
+.pts b{color:var(--red);font-size:1.25rem}
+.calc{background:var(--card);border-radius:14px;padding:16px;margin-top:10px}
+.fct{border:0;padding:12px 0;margin:0;border-bottom:2px solid var(--line)}
+.fct legend{font-weight:600;padding:0;margin-bottom:6px}
+.seg{display:flex;gap:6px;flex-wrap:wrap}
+.seg label{position:relative}
+.seg input{position:absolute;opacity:0;width:1px;height:1px}
+.seg span{display:grid;place-items:center;min-width:48px;min-height:44px;border-radius:10px;border:2px solid var(--line);background:var(--bg);font-weight:600;cursor:pointer}
+.seg input:checked+span{background:var(--red);border-color:var(--red);color:#fff}
+.seg input:focus-visible+span{outline:3px solid #1b6ef3;outline-offset:2px}
+.desc{margin:8px 0 0;font-size:.95rem;line-height:1.55;max-width:none}
+.res{display:flex;flex-wrap:wrap;gap:16px;align-items:baseline;margin-top:12px;padding-top:12px;border-top:2px solid var(--line)}
+.res strong{font-size:clamp(30px,5vw,40px);color:var(--red);line-height:1}
+@media(max-width:520px){.wbar,.whead{grid-template-columns:minmax(0,7em) minmax(0,1fr) 2.6em}}
+</style>
+<section class="sec wrap" id="s2">
+ <h2><span class="n">2</span>Taškai</h2>
+ <p>Kiekvienam veiksniui parenkamas <b>lygis</b>. Lygis × <b>svoris</b> = taškai. Taškai sudedami.</p>
+ <div id="wb" aria-label="Veiksnių svoriai"></div>
+ <details><summary>Pabandyti: suskaičiuoti taškus</summary><div class="in"><div class="calc" id="calc"></div></div></details>
+ <details><summary>Visa metodika: ką reiškia kiekvienas lygis</summary><div class="in scroll" id="met"></div></details>
+</section>
+
+<style>
+.gs{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:4px;margin:14px 0}
+.g{background:var(--card);border-radius:10px;padding:10px 6px;text-align:center}
+.g b{display:block;font-size:1.15rem;color:var(--red)}
+.g small{display:block;font-size:13px;color:var(--soft);white-space:nowrap}
+.find{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0}
+.find input{flex:1 1 260px;font:16px Lexend,sans-serif;min-height:46px;border-radius:10px;border:2px solid var(--line);background:var(--bg);color:var(--ink);padding:6px 12px}
+@media(max-width:560px){.gs{grid-template-columns:repeat(4,minmax(0,1fr))}}
+</style>
+<section class="sec wrap" id="s3">
+ <h2><span class="n">3</span>Grupė</h2>
+ <p>Pagal taškų sumą pareigybė patenka į vieną iš <b>7 grupių</b>. Grupė nepriklauso nuo padalinio ar projekto.</p>
+ <div class="gs" id="gs"></div>
+ <details><summary>Rasti savo pareigybę</summary><div class="in">
+  <div class="find"><label for="q" class="vh" style="position:absolute;left:-9999px">Pareigybė</label><input id="q" type="search" placeholder="Įrašykite, pvz., koordinatorius" autocomplete="off"></div>
+  <div class="scroll"><table><thead><tr><th>Pareigybė</th><th>Grupė</th><th class="r">Taškai</th></tr></thead><tbody id="pl"></tbody></table></div>
+ </div></details>
+</section>
+
+<style>
+.band3{display:flex;height:46px;border-radius:12px;overflow:hidden;margin:16px 0 6px}
+.band3 div{flex:1;display:grid;place-items:center;font-weight:600;font-size:.95rem;color:var(--ink)}
+.z1{background:var(--lo)}.z2{background:var(--ok)}.z3{background:var(--hi)}
+.ends{display:flex;justify-content:space-between;font-size:.9rem;color:var(--soft);font-variant-numeric:tabular-nums}
+.zt{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:12px;margin:16px 0}
+.zt div{border-radius:14px;padding:14px 16px}
+.zt h3{font-size:1.05rem;margin:0 0 .3em}
+.zt p{margin:0;font-size:.95rem}
+</style>
+<section class="sec wrap" id="s4">
+ <h2><span class="n">4</span>Rėžis</h2>
+ <p>Kiekviena grupė turi DU <b>rėžį</b>: mažiausią ir didžiausią sumą visam etatui. Pavyzdys – G3:</p>
+ <div class="band3" aria-hidden="true"><div class="z1">I zona</div><div class="z2">II zona</div><div class="z3">III zona</div></div>
+ <div class="ends" id="g3e"></div>
+ <details><summary>Visų grupių rėžiai ir zonos</summary><div class="in scroll" id="rt"></div></details>
+</section>
+
+<section class="sec wrap" id="s5">
+ <h2><span class="n">5</span>Zona</h2>
+ <p>Kur rėžyje atsiduria žmogus, lemia <b>iš anksto užrašyti kriterijai</b> – ne derybos.</p>
+ <div class="zt">
+  <div class="z1"><h3>I zona</h3><p>Atitinka pareigybės reikalavimus.</p></div>
+  <div class="z2"><h3>II zona</h3><p>Nuolat taiko papildomą kompetenciją ar turi aukštesnę patirtį. Vien stažo nepakanka.</p></div>
+  <div class="z3"><h3>III zona</h3><p>II zona + pasiekti metiniame pokalbyje sutarti rezultatai.</p></div>
+ </div>
+ <div class="key"><p><b>Ypatingi atvejai.</b> Regionų vadovams ir savanorių koordinatoriams zoną lemia darbo <b>mastas</b>: skyrių, koordinatorių, savanorių skaičius.</p></div>
+ <details><summary>Regiono skyriaus vadovas: masto kriterijai</summary><div class="in scroll">
+  <table><thead><tr><th>Rodiklis</th><th>1 balas</th><th>2 balai</th><th>3 balai</th></tr></thead><tbody>
+   <tr><td>Vietos skyrių</td><td>iki 3</td><td>4–6</td><td>7 ir daugiau</td></tr>
+   <tr><td>Pavaldžių koordinatorių</td><td>iki 2</td><td>3–5</td><td>6 ir daugiau</td></tr>
+   <tr><td>Aktyvių savanorių (Salesforce)</td><td>iki 100</td><td>101–250</td><td>daugiau nei 250</td></tr>
+   <tr><th>Balų suma → zona</th><th>3–4 → I</th><th>5–7 → II</th><th>8–9 → III</th></tr>
+  </tbody></table></div></details>
+ <details><summary>Savanorių koordinatorius: masto kriterijai</summary><div class="in scroll">
+  <table><thead><tr><th>Rodiklis</th><th>1 balas</th><th>2 balai</th><th>3 balai</th></tr></thead><tbody>
+   <tr><td>Aktyvių savanorių</td><td>iki 40</td><td>41–100</td><td>daugiau nei 100</td></tr>
+   <tr><td>Savanorių valandų per mėn.</td><td>iki 150</td><td>151–400</td><td>daugiau nei 400</td></tr>
+   <tr><th>Balų suma → zona</th><th>2–3 → I</th><th>4–5 → II</th><th>6 → III</th></tr>
+  </tbody></table>
+  <p style="font-size:.9rem;color:var(--soft)">Zona perskaičiuojama spalį pagal Salesforce duomenis. Rodikliams sumažėjus, alga nemažinama.</p></div></details>
+</section>
+
+<section class="sec wrap" id="s6">
+ <h2><span class="n">€</span>Alga: kas bus su dabartiniais atlyginimais</h2>
+ <div class="zt">
+  <div class="z1"><h3>Žemiau rėžio</h3><p>Sudaromas kėlimo planas su terminu. Iki MMA (1 245 €) – iš karto.</p></div>
+  <div class="z2"><h3>Rėžyje</h3><p>Nieko nekeičiama. Skirtumai grupėje turi turėti pagrindimą.</p></div>
+  <div class="z3"><h3>Virš rėžio</h3><p>Alga nemažinama. Bendras kėlimas netaikomas, kol rėžis pasivys.</p></div>
+ </div>
+ <div class="key"><p><b>Nepagrindžia skirtumo:</b> „taip susiderėjo“, ankstesnė alga, projekto biudžetas, „nėra lėšų“.</p></div>
+</section>
+
+<section class="sec wrap" id="s7">
+ <h2><span class="n">✓</span>Ką tai reiškia vadovui</h2>
+ <div class="zt" style="grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr))">
+  <div style="background:var(--card)"><h3>Samdant</h3><ul class="ok"><li>Skelbime – DU rėžis.</li><li>Neklausti apie ankstesnę algą.</li><li>Nauja pareigybė – pirma įvertinimas.</li></ul></div>
+  <div style="background:var(--card)"><h3>Keičiant DU</h3><ul class="ok"><li>Tik grupės rėžyje.</li><li>Pagrįsti zonos kriterijais.</li><li>Užrašyti DVS.</li></ul></div>
+  <div style="background:var(--card)"><h3>Kasdien</h3><ul class="ok"><li>Nuostatai atitinka realų darbą.</li><li>Klausimus apie DU – į ŽI.</li><li>Atsakymas darbuotojui – per 2 mėn.</li></ul></div>
+ </div>
+ <details><summary>Darbuotojo teisės</summary><div class="in"><ul class="ok">
+  <li>Sužinoti savo grupės vidutinį DU pagal lytį (raštu, per ŽI).</li>
+  <li>Gauti savo pareigybės vertinimo paaiškinimą ir prašyti peržiūros.</li>
+  <li>Atskleisti savo algą, ginant teisę į vienodą atlygį.</li>
+ </ul></div></details>
+ <details><summary>Kas už ką atsakingas</summary><div class="in scroll"><table><tbody>
+  <tr><th>Tiesioginis vadovas</th><td>Nuostatai, vertinimo ir zonos inicijavimas, paaiškina sprendimą darbuotojui.</td></tr>
+  <tr><th>ŽI skyrius</th><td>Koordinuoja vertinimą, atsako į prašymus, kasmet tikrina skirtumus.</td></tr>
+  <tr><th>Finansų skyrius</th><td>Biudžetas, mokėjimai, teisės aktuose nustatyti rodikliai.</td></tr>
+  <tr><th>Duomenų valdymas</th><td>Masto rodiklių (savanorių, skyrių) duomenų kokybė.</td></tr>
+  <tr><th>Vadovų komitetas</th><td>Svarsto vertinimus, rėžius, metinę peržiūrą.</td></tr>
+  <tr><th>Generalinė sekretorė</th><td>Tvirtina vertinimus, rėžius ir DU sprendimus.</td></tr>
+ </tbody></table></div></details>
+</section>
+
+</div>
+<div id="tab-b" role="tabpanel" aria-labelledby="t-b" hidden>
+
+<section class="sec wrap" style="border-top:0">
+ <h2><span class="n">?</span>Iš kur atsirado 6 veiksniai</h2>
+ <p class="lead">Pareigybes vertiname ne savo nuožiūra. Veiksnius nustato <b>ES direktyva</b>, <b>Darbo kodeksas</b> ir <b>ES gairės</b>. Čia trumpai – ką jie sako.</p>
+ <div class="key">
+  <p><b>Vienodos vertės darbas</b> – darbas, kuris pagal objektyvius ir lyčiai neutralius kriterijus vertinamas taip pat, kaip kitas darbas.</p>
+  <p>Pareigybės gali būti <b>visai skirtingos</b> (pvz., buhalteris ir psichologas), bet jei jų vertė vienoda – jos patenka į <b>tą pačią grupę</b>.</p>
+ </div>
+</section>
+
+<section class="sec wrap">
+ <h2><span class="n">ES</span>Ką sako ES direktyva</h2>
+ <p>Direktyva (ES) 2023/970, 4 straipsnis. Pagrindinės mintys:</p>
+ <ul class="ok">
+  <li>Darbo vertė vertinama pagal <b>4 kriterijus</b>: įgūdžiai, pastangos, atsakomybė, darbo sąlygos. Jei reikia – galima pridėti kitų.</li>
+  <li>Kriterijai negali <b>nei tiesiogiai, nei netiesiogiai</b> remtis lytimi.</li>
+  <li><b>Minkštieji įgūdžiai</b> (bendravimas, darbas su žmonėmis) negali būti nuvertinti.</li>
+  <li>Kiekvienam kriterijui darbdavys suteikia <b>svorį</b> pagal tai, kiek jis svarbus darbui. Todėl mes turime svorius.</li>
+  <li>Kriterijai <b>derinami su darbuotojų atstovais</b>, jei jų yra.</li>
+ </ul>
+ <details><summary>Kodėl ES taip akcentuoja „lyčiai neutralu“</summary><div class="in">
+  <p>Direktyvoje paaiškinta: jei vertinimo sistema remiasi senais stereotipais, darbai, kuriuos dažniau dirba moterys, vertinami per žemai. Pavyzdžiui, rūpinimasis žmonėmis laikomas „natūraliu“, o ne įgūdžiu.</p>
+  <p>Lyčiai neutrali sistema padeda tokį <b>netiesioginį</b> nuvertinimą pamatyti ir ištaisyti.</p>
+ </div></details>
+ <details><summary>O kaip su patirtimi ir rezultatais?</summary><div class="in">
+  <p>Direktyva atskiria <b>pareigybės vertę</b> (kuri grupė) ir <b>darbuotojo kelią grupės viduje</b> (kuri zona).</p>
+  <p>Kelti algą grupės viduje galima pagal veiklos rezultatus, kompetencijų augimą ir stažą – svarbu, kad kriterijai būtų žinomi darbuotojams. Mūsų tvarkoje tai – <b>zonos I, II, III</b>.</p>
+ </div></details>
+</section>
+
+<section class="sec wrap">
+ <h2><span class="n">LT</span>Ką sako Lietuva</h2>
+ <p>Direktyva perkeliama į Darbo kodeksą. Valstybinė darbo inspekcija kriterijus paaiškina taip:</p>
+ <div class="cards4">
+  <div class="c4"><h3>Kvalifikacija</h3><p>Mažiausias išsilavinimas, žinios, įgūdžiai ir patirtis, kurių <b>objektyviai reikia pareigybei</b>.</p><small>Ne tai, ką turi darbuotojas, o ko reikia darbui.</small></div>
+  <div class="c4"><h3>Pastangos</h3><p>Kiek <b>fizinių, protinių ir emocinių</b> jėgų reikia ir kiek ilgai.</p></div>
+  <div class="c4"><h3>Atsakomybė</h3><p>Už darbo priemones, finansus, procesų kokybę, projektų rezultatus, žmones.</p></div>
+  <div class="c4"><h3>Darbo sąlygos</h3><p>Fizinė ir psichologinė aplinka darbo vietoje.</p></div>
+ </div>
+ <p>Darbo kodekso projekte tarp kriterijų aiškiai paminėti ir <b>minkštieji įgūdžiai</b> – bendravimas, darbas su žmonėmis.</p>
+</section>
+
+<section class="sec wrap">
+ <h2><span class="n">4</span>Iš ko susideda kiekvienas veiksnys</h2>
+ <p>Išsamiausiai tai aprašyta <b>ES lyčių lygybės instituto (EIGE) gairėse</b>. Kiekvienas veiksnys suskaidytas į dalis. Šalia – kur tai matyti mūsų metodikoje.</p>
+ <div class="cards4">
+  <div class="c4"><h3>Įgūdžiai</h3><ul>
+   <li>Žinios <span class="tag ok">Išsilavinimas, Patirtis</span></li>
+   <li>Bendravimas <span class="tag">Pastangos 2, Sudėtingumas</span></li>
+   <li>Problemų sprendimas <span class="tag ok">Sudėtingumas</span></li>
+   <li>Planavimas ir organizavimas <span class="tag ok">Sudėtingumas</span></li>
+   <li>Fiziniai įgūdžiai (tikslumas, rankų miklumas) <span class="tag">atskirai nevertinama</span></li>
+  </ul><small>Dažnai pamirštama: žinios, įgytos per patirtį ar bendruomeninį darbą; darbas su skirtingomis kultūromis ir kalbomis; gebėjimas nuraminti, išklausyti.</small></div>
+  <div class="c4"><h3>Atsakomybė</h3><ul>
+   <li>Už žmones <span class="tag ok">Atsakomybė 2–6</span></li>
+   <li>Už turtą ir įrangą <span class="tag ok">Atsakomybė 2</span></li>
+   <li>Už informaciją <span class="tag">iš dalies</span></li>
+   <li>Už finansus <span class="tag ok">Atsakomybė 2–5</span></li>
+  </ul><small>Dažnai pamirštama: atsakomybė už žmones <b>be formalaus pavaldumo</b> – pvz., savanorių vadovavimas, mentorystė; lėšų pritraukimas; konfidenciali informacija, pokalbiai, bylos.</small></div>
+  <div class="c4"><h3>Pastangos</h3><ul>
+   <li>Protinės <span class="tag ok">Pastangos 3</span></li>
+   <li>Emocinės <span class="tag ok">Pastangos 3</span></li>
+   <li>Fizinės <span class="tag ok">Pastangos 2</span></li>
+  </ul><small>Dažnai pamirštama: emocinė našta atsakant už kitų gerovę; nuolatinis budrumas; daug užduočių vienu metu esant spaudimui.</small></div>
+  <div class="c4"><h3>Darbo sąlygos</h3><ul>
+   <li>Aplinka: fizinė ir psichologinė <span class="tag ok">Darbo sąlygos 2</span></li>
+   <li>Darbo organizavimas: naktys, budėjimai, kelionės <span class="tag ok">Darbo sąlygos 2–3</span></li>
+  </ul><small>Dažnai pamirštama: psichologinė rizika, žodinis smurtas darbe su klientais; nuolatinis pasiekiamumas; darbas vienam.</small></div>
+ </div>
+ <p class="src"><span class="tag ok">žalia</span> – aiškiai įvertinta mūsų metodikoje; <span class="tag">geltona</span> – įvertinta netiesiogiai arba iš dalies.</p>
+ <details><summary>Visa lentelė: ES veiksnys → mūsų veiksnys</summary><div class="in scroll"><table style="min-width:560px">
+  <thead><tr><th>ES kriterijus</th><th>Mūsų veiksnys</th><th class="r">Svoris</th><th>Ką apima pas mus</th></tr></thead><tbody>
+  <tr><td>Įgūdžiai</td><td><b>Išsilavinimas</b></td><td class="r">5</td><td>Kokio išsilavinimo reikalauja nuostatai.</td></tr>
+  <tr><td>Įgūdžiai</td><td><b>Patirtis</b></td><td class="r">10</td><td>Kiek metų srities ar vadovaujamo darbo reikia.</td></tr>
+  <tr><td>Įgūdžiai</td><td><b>Darbo sudėtingumas</b></td><td class="r">20</td><td>Nuo pasikartojančių užduočių iki strateginių sprendimų; analizė, atstovavimas, derybos.</td></tr>
+  <tr><td>Pastangos</td><td><b>Pastangos</b></td><td class="r">20</td><td>Nuolatinis bendravimas, fizinis darbas; didelis emocinis arba protinis krūvis.</td></tr>
+  <tr><td>Atsakomybė</td><td><b>Atsakomybė</b></td><td class="r">35</td><td>Nuo savo užduočių iki visos organizacijos; savanoriai, finansai, padaliniai.</td></tr>
+  <tr><td>Darbo sąlygos</td><td><b>Darbo sąlygos</b></td><td class="r">10</td><td>Biuras; kelionės, renginiai; pamainos, budėjimai, parengtis reaguoti.</td></tr>
+ </tbody></table></div></details>
+</section>
+
+<section class="sec wrap">
+ <h2><span class="n">✓</span>Ką tai reiškia vertinant</h2>
+ <ul class="ok">
+  <li>Darbas su žmonėmis, savanoriais, krizės paliestais asmenimis – <b>tai įgūdis ir atsakomybė</b>, ne „natūrali“ savybė.</li>
+  <li>Savanorių koordinavimas yra <b>atsakomybė už žmones</b>, net jei nėra pavaldžių darbuotojų.</li>
+  <li>Vertiname tai, ko <b>reikia darbui</b>, ne tai, ką turi konkretus darbuotojas.</li>
+  <li>Jei nuostatuose šie dalykai neaprašyti, jų <b>neįvertinsime</b>. Todėl svarbu, kad nuostatai atitiktų realų darbą.</li>
+ </ul>
+ <details><summary>Kur mūsų metodiką verta patikslinti</summary><div class="in">
+  <p>Peržiūrint metodiką, siūloma aiškiau įrašyti į lygių aprašymus:</p>
+  <ul class="ok">
+   <li><b>Bendravimo įgūdžius</b> – dabar jie matomi tik per Pastangas ir Sudėtingumą.</li>
+   <li><b>Atsakomybę už informaciją</b> – darbą su jautriais asmens duomenimis (atvejo vadyba, psichologinė pagalba).</li>
+  </ul>
+ </div></details>
+</section>
+
+<section class="sec wrap">
+ <h2><span class="n">i</span>Šaltiniai</h2>
+ <ul class="src">
+  <li><a href="https://eur-lex.europa.eu/legal-content/LT/TXT/?uri=CELEX:32023L0970" target="_blank" rel="noopener">Direktyva (ES) 2023/970</a> – 4 straipsnis, 26, 31, 35 konstatuojamosios dalys.</li>
+  <li><a href="https://vva.lrv.lt/public/canonical/1773325602/2251/MK%20ES%20skaidraus%20atlygio%20direktyva_VDI_26-03-10.pdf" target="_blank" rel="noopener">VDI pristatymas „ES skaidraus atlygio direktyva“</a> (2026-03-10).</li>
+  <li><a href="https://eige.europa.eu/sites/default/files/documents/factor-and-subfactor-plan_0.pdf" target="_blank" rel="noopener">EIGE: veiksnių ir paveiksnių planas</a> – ES gairės lyčiai neutraliam pareigybių vertinimui.</li>
+  <li><a href="https://eige.europa.eu/gender-mainstreaming/toolkits/gender-neutral-job-evaluation" target="_blank" rel="noopener">EIGE įrankių rinkinys</a> pareigybių vertinimui.</li>
+ </ul>
+</section>
+
+</div>
+
+<style>
+.stk{display:flex;height:40px;border-radius:8px;overflow:hidden;margin:4px 0 12px;font-size:.85rem;font-weight:600}
+.stk span{display:flex;align-items:center;justify-content:center;white-space:nowrap;overflow:hidden;color:#fff}
+.s1{background:#9e1b1b}.s2{background:#3f5560}.s3{background:#e0a100;color:#1a1a1a!important}.s4{background:#5f8f55}
+.lg{display:flex;flex-wrap:wrap;gap:6px 16px;font-size:.9rem;margin:6px 0 14px}
+.lg i{display:inline-block;width:14px;height:14px;border-radius:3px;vertical-align:-2px;margin-right:6px}
+.blab{font-weight:600;margin-top:10px}
+.calc{font-size:1.05rem;background:var(--card);border-radius:12px;padding:12px 16px;margin:10px 0}
+</style>
+<div id="tab-c" role="tabpanel" aria-labelledby="t-c" hidden>
+
+<section class="sec wrap" style="border-top:0">
+ <h2><span class="n">?</span>Kas yra svoris</h2>
+ <p class="lead">Svoris parodo, <b>kiek kiekvienas veiksnys svarbus</b> bendrame pareigybės įvertinime.</p>
+ <div class="calc"><div style="white-space:nowrap"><b>taškai = lygis × svoris</b></div></div>
+ <p>Pavyzdys: atsakomybės svoris 35. Pareigybė su 2 lygiu gauna 2 × 35 = <b>70 tšk.</b>, su 4 lygiu – 4 × 35 = <b>140 tšk.</b></p>
+ <div class="key">
+  <p><b>Svarbu:</b> veiksniai turi skirtingą lygių skaičių (atsakomybė – 6, pastangos – 3). Todėl tikrąją veiksnio dalį rodo <b>didžiausias galimas taškų skaičius</b>, ne pats svoris.</p>
+ </div>
+</section>
+
+<section class="sec wrap">
+ <h2><span class="n">§</span>Kur aprašyta, kokie turi būti svoriai</h2>
+ <ul class="ok">
+  <li><b>Įstatyme ir direktyvoje konkrečių svorių nėra.</b> Direktyva sako: svorius nustato darbdavys, pagal tai, kiek veiksnys svarbus darbui.</li>
+  <li>Svoriai turi būti <b>užrašyti ir pagrįsti</b>, o darbuotojų atstovai (jei yra) – su jais supažindinti.</li>
+  <li>Yra <b>rekomendacijos</b>: ES gairės (EIGE) ir Tarptautinės darbo organizacijos (TDO) gidas. Jos nėra privalomos, bet nuo jų nukrypus reikia aiškios priežasties.</li>
+ </ul>
+</section>
+
+<section class="sec wrap">
+ <h2><span class="n">%</span>Mūsų svoriai ir ES gairės</h2>
+ <div class="scroll"><table style="min-width:520px">
+  <thead><tr><th>Veiksnys</th><th>ES kriterijus</th><th class="r">Svoris</th><th class="r">Lygių</th><th class="r">Maks. tšk.*</th></tr></thead><tbody>
+  <tr><td>Išsilavinimas</td><td>Įgūdžiai</td><td class="r">5</td><td class="r">5</td><td class="r">25</td></tr>
+  <tr><td>Patirtis</td><td>Įgūdžiai</td><td class="r">10</td><td class="r">5</td><td class="r">50</td></tr>
+  <tr><td>Sudėtingumas</td><td>Įgūdžiai</td><td class="r">20</td><td class="r">5</td><td class="r">100</td></tr>
+  <tr><td>Pastangos</td><td>Pastangos</td><td class="r">20</td><td class="r">3</td><td class="r">60</td></tr>
+  <tr><td>Atsakomybė</td><td>Atsakomybė</td><td class="r">35</td><td class="r">6</td><td class="r">175</td></tr>
+  <tr><td>Darbo sąlygos</td><td>Darbo sąlygos</td><td class="r">10</td><td class="r">3</td><td class="r">30</td></tr>
+  <tr><td><b>Iš viso</b></td><td></td><td class="r"><b>100</b></td><td></td><td class="r"><b>440</b></td></tr>
+ </tbody></table></div>
+ <div class="lg"><span><i class="s1"></i>Įgūdžiai</span><span><i class="s2"></i>Atsakomybė</span><span><i class="s3"></i>Pastangos</span><span><i class="s4"></i>Darbo sąlygos</span></div>
+ <div class="blab">LRK: dalis nuo maks.*</div>
+ <div class="stk" role="img" aria-label="LRK dalis nuo maksimumo: įgūdžiai 40 %, atsakomybė 40 %, pastangos 14 %, darbo sąlygos 7 %"><span class="s1" style="width:40%">40 %</span><span class="s2" style="width:40%">40 %</span><span class="s3" style="width:14%">14 %</span><span class="s4" style="width:6%">7</span></div>
+ <div class="blab">LRK: reali dalis*</div>
+ <div class="stk" role="img" aria-label="LRK reali dalis: įgūdžiai 44 %, atsakomybė 33 %, pastangos 16 %, darbo sąlygos 6 %"><span class="s1" style="width:44%">44 %</span><span class="s2" style="width:33%">33 %</span><span class="s3" style="width:16%">16 %</span><span class="s4" style="width:7%">6</span></div>
+ <div class="blab">ES gairės (EIGE, 2026)</div>
+ <div class="stk" role="img" aria-label="EIGE: įgūdžiai 40 %, atsakomybė 35 %, pastangos 15 %, darbo sąlygos 10 %"><span class="s1" style="width:40%">40 %</span><span class="s2" style="width:35%">35 %</span><span class="s3" style="width:15%">15 %</span><span class="s4" style="width:10%">10 %</span></div>
+ <p><b>TDO intervalai:</b> įgūdžiai (kvalifikacija) 20–35 %, atsakomybė 25–40 %, pastangos 15–25 %, darbo sąlygos 5–15 %.</p>
+ <details><summary>Kuo skiriasi „dalis nuo maks.“ ir „reali dalis“</summary><div class="in">
+  <p><b>Dalis nuo maks.</b> – teorinė. Imama aukščiausią lygį turinti pareigybė: kiek jos taškų sudaro veiksnys. Pvz., atsakomybė: 175 iš 440 = 40 %. Šis skaičius lyginamas su gairėmis.</p>
+  <p><b>Reali dalis</b> – kaip yra iš tikrųjų. Sudedami visų LRK pareigybių taškai: kiek jų sudaro veiksnys. Daugelis pareigybių turi 1–3 atsakomybės lygį, todėl realiai atsakomybė sudaro 33 %.</p>
+ </div></details>
+ <p class="src">* Generalinio sekretoriaus pareigybė neįtraukta: tik ji turi aukščiausią (6-ąjį) atsakomybės lygį, todėl viena pareigybė iškreiptų visos sistemos proporcijas.</p>
+</section>
+
+<section class="sec wrap">
+ <h2><span class="n">1</span>Kodėl tokie svoriai</h2>
+ <ul class="ok">
+  <li><b>Atsakomybė – daugiausia (35).</b> LRK pareigybės labiausiai skiriasi tuo, už kiek žmonių, savanorių, lėšų ir kokio masto veiklą atsakoma.</li>
+  <li><b>Sudėtingumas ir pastangos – po 20.</b> Sudėtingumas atskiria rutininį darbą nuo analitinio ir strateginio. Pastangos – emocinis, protinis ir fizinis krūvis: direktyva prašo jo nenuvertinti.</li>
+  <li><b>Patirtis – 10, išsilavinimas – 5.</b> Diplomas savaime nerodo darbo vertės; žinios, kurių reikia darbui, matomos per patirtį ir sudėtingumą.</li>
+  <li><b>Darbo sąlygos – 10.</b> Naktinis darbas, budėjimai, kelionės.</li>
+ </ul>
+ <div class="key"><p><b>Atsakomybė turi 6 lygius.</b> 6-asis – tik generaliniam sekretoriui. Kitos pareigybės vertinamos 1–5 lygiais.</p></div>
+</section>
+
+<section class="sec wrap">
+ <h2><span class="n">2</span>Kaip vertina kiti</h2>
+ <div class="cards4">
+  <div class="c4"><h3>Korn Ferry Hay</h3><p>Labiausiai paplitęs metodas pasaulyje.</p><ul><li>Žinios ir įgūdžiai</li><li>Problemų sprendimas</li><li>Atskaitomybė</li></ul><small>Fiksuotų svorių nėra – taškai skaičiuojami pagal jų lenteles.</small></div>
+  <div class="c4"><h3>Mercer IPE</h3><ul><li>Įtaka organizacijai</li><li>Komunikacija</li><li>Inovacijos (problemų sprendimas)</li><li>Žinios</li><li>Rizika – psichologinės ir fizinės rizikos, sąlygos</li></ul></div>
+  <div class="c4"><h3>ES gairės (EIGE)</h3><ul><li>Įgūdžiai 40 %</li><li>Atsakomybė 35 %</li><li>Pastangos 15 %</li><li>Darbo sąlygos 10 %</li></ul><small>Svoriai – tik pavyzdiniai. Organizacija juos pritaiko, bet turi pagrįsti.</small></div>
+  <div class="c4"><h3>TDO gidas</h3><ul><li>Kvalifikacija 20–35 %</li><li>Atsakomybė 25–40 %</li><li>Pastangos 15–25 %</li><li>Darbo sąlygos 5–15 %</li></ul><small>Įprasti intervalai, ne privalomi dydžiai.</small></div>
+ </div>
+ <p><b>Bendra visiems:</b> išsilavinimas niekur nėra atskiras didelis veiksnys – jis įeina į „žinias“, kurių reikia darbui.</p>
+</section>
+
+<section class="sec wrap">
+ <h2><span class="n">✓</span>Kaip svoriai nustatyti</h2>
+ <ul class="ok">
+  <li><b>Pirmiausia – svoriai, tik po to – rezultatai.</b> Svoriai sutarti vadovų sprendimu, remiantis gairėmis.</li>
+  <li><b>Hierarchija neturi lemti svorių.</b> Veiksnio nesveriame daugiau vien todėl, kad jis būdingas vadovams.</li>
+  <li><b>Rizikų ir krūvio nemažiname</b> vien todėl, kad jie būdingi mažiau apmokamoms pareigybėms.</li>
+  <li><b>Išbandyta</b> su pareigybėmis, kuriose dirba daugiausia moterys, ir su tomis, kuriose – daugiausia vyrai.</li>
+ </ul>
+</section>
+
+<section class="sec wrap">
+ <h2><span class="n">→</span>Kas pasikeitė nuo Projekto I</h2>
+ <div class="scroll"><table style="min-width:480px">
+  <thead><tr><th></th><th>Projektas I</th><th>Projektas II</th></tr></thead><tbody>
+  <tr><td>Svoriai (išsil. / patirtis / sudėt. / pastangos / atsak. / sąlygos)</td><td>15 / 15 / 25 / 10 / 30 / 10</td><td><b>5 / 10 / 20 / 20 / 35 / 10</b></td></tr>
+  <tr><td>Atsakomybės lygių</td><td>7</td><td><b>6</b> (6-as – tik GS)</td></tr>
+  <tr><td>Veiksnio pavadinimas</td><td>Krūvis</td><td><b>Pastangos</b></td></tr>
+  <tr><td>Didžiausia suma</td><td>545</td><td><b>440</b> (GS – 475)</td></tr>
+  <tr><td>Pastangų dalis</td><td>6 %</td><td><b>14–16 %</b></td></tr>
+ </tbody></table></div>
+ <p>Grupių ribos perskaičiuotos pagal naują didžiausią sumą. Grupę keičia 16 pareigybių – jas rasite skiltyje „Atmintinė“ → „Rasti savo pareigybę“.</p>
+</section>
+
+<section class="sec wrap">
+ <h2><span class="n">i</span>Šaltiniai</h2>
+ <ul class="src">
+  <li><a href="https://eur-lex.europa.eu/legal-content/LT/TXT/?uri=CELEX:32023L0970" target="_blank" rel="noopener">Direktyva (ES) 2023/970</a> – 4 straipsnis, 26 konstatuojamoji dalis.</li>
+  <li><a href="https://eige.europa.eu/sites/default/files/documents/gender-neutral-job-evaluation-and-classification-step-by-step-toolkit.pdf" target="_blank" rel="noopener">EIGE ir EK: lyčiai neutralaus pareigybių vertinimo gairės (2026)</a> – 5 įrankis, numatytieji svoriai.</li>
+  <li><a href="https://www.ilo.org/publications/promoting-equity-gender-neutral-job-evaluation-equal-pay-step-step-guide" target="_blank" rel="noopener">TDO: „Promoting equity: gender-neutral job evaluation for equal pay“</a> – 7 skyrius.</li>
+  <li><a href="https://www.mercer.com/en-gb/solutions/talent-and-rewards/job-architecture/job-evaluation-ipe" target="_blank" rel="noopener">Mercer IPE</a> veiksniai.</li>
+ </ul>
+</section>
+
+</div>
+
+<style>
+.end{background:var(--red);color:#fff;padding:30px 0;margin-top:10px}
+.end h2{font-size:1.4rem}
+.end ol{margin:0;padding-left:1.3em}
+.end li{margin:.4em 0}
+.end small{display:block;margin-top:16px;opacity:.9;font-size:14px}
+</style>
+<footer class="end">
+ <div class="wrap">
+  <h2>Atsiminkite tris dalykus</h2>
+  <ol>
+   <li>Vertiname <b>pareigybę</b>, ne žmogų.</li>
+   <li>Kiekvienas algos skirtumas grupėje turi <b>užrašytą priežastį</b>.</li>
+   <li>Nuostatai turi atitikti <b>realų darbą</b>.</li>
+  </ol>
+  <small>Rėžių sumos ir zonų ribos – projektas, tvirtinamas generalinės sekretorės sprendimu.</small>
+ </div>
+</footer>
+
+<script>
+{
+const D={"fac":[{"n":"Išsilavinimas","es":"Įgūdžiai","w":5,"l":["Išsilavinimo reikalavimų nėra arba nenurodyta","Vidurinis arba specialusis vidurinis","Aukštesnysis arba aukštasis (bet kurios srities), arba studijuoja","Aukštasis konkrečios srities (teisė, apskaita, socialiniai mokslai, komunikacija ir pan.)","Aukštasis universitetinis konkrečios profesijos (magistras, psichologas, socialinis darbuotojas) ARBA aukštasis + nuostatuose reikalaujamos žinios 3 ir daugiau skirtingų profesinių sričių (pvz., duomenų mokslas, teisė, andragogika)"]},{"n":"Patirtis","es":"Įgūdžiai","w":10,"l":["Nereikalaujama","Reikalaujama, bet trukmė nenurodyta, arba iki 1 m.","1–2 metai","3–4 metai srities, arba srities patirtis + ≥1 m. vadovaujamo darbo","≥5 metai srities, arba ≥2 m. vadovaujamo darbo + srities patirtis"]},{"n":"Sudėtingumas","es":"Įgūdžiai","w":20,"l":["Paprastos, pasikartojančios užduotys pagal nustatytą tvarką","Standartinės užduotys, kai kurie savarankiški sprendimai","Savarankiškas profesinis darbas su atvejais, teisės aktų taikymas, veiklų koordinavimas","Sudėtinga analizė, sistemų ar programų kūrimas, atstovavimas institucijose, programos / skyriaus valdymas","Strateginis planavimas organizacijos ar departamento mastu, derybos, sprendimai dėl krypties"]},{"n":"Pastangos","es":"Pastangos","w":20,"l":["Įprastas krūvis","Nuolatinis bendravimas su klientais, rėmėjais, partneriais arba fizinis darbas","Didelis emocinis krūvis (krizės paliesti, pažeidžiami asmenys, konfliktai) ARBA didelis protinis krūvis (nuolatinis darbas su visais organizacijos padaliniais, daugybe suinteresuotų šalių ir jų procesų)"]},{"n":"Atsakomybė","es":"Atsakomybė","w":35,"l":["Už savo užduotis, darbo sritį, klientų atvejus ar asmenų saugumą","Koordinuoja veiklas, savanorius ar procesą; atsako už finansinių duomenų teisingumą ar ūkinę veiklą","Organizacijos masto funkcija arba programa / projektų portfelis ir biudžetas, be nuolatinių pavaldžių darbuotojų","Vadovauja skyriui, regionui ar programai su pavaldžiais darbuotojais ARBA atsako už organizacijos masto pokyčius, kuriuos įgyvendina per kitus padalinius be tiesioginio pavaldumo","Vadovauja departamentui arba padaliniui, kuriame yra žemesnio lygio vadovų; organizacijos masto finansų atsakomybė","Vadovauja visai organizacijai (taikoma tik generalinio sekretoriaus pareigybei)"]},{"n":"Darbo sąlygos","es":"Darbo sąlygos","w":10,"l":["Įprasta biuro aplinka","Dažnas darbas ne biure (kelionės, institucijos, renginiai) arba nepalankūs veiksniai (cheminės medžiagos, fizinis krūvis)","Pamaininis / naktinis darbas, budėjimai arba parengtis reaguoti į ekstremaliąsias situacijas"]}],"pos":[["Akademijos mokymų koordinatorius","G4",255],["Akademijos veiklų koordinatorius","G3",205],["Apskaitininkas","G3",210],["Atsparios Lietuvos programos vadovas","G5",295],["Atvejo vadybos skyriaus vadovas","G6",340],["Bendruomenių įtraukimo skyriaus vadovas","G6",340],["Bendruomenių įtraukimo specialistas","G2",180],["Budėtojas","G2",185],["Buhalteris","G3",220],["Darbo užmokesčio buhalteris","G3",220],["Duomenų valdymo vadovas","G7",385],["Generalinis sekretorius","G7",460],["Individualių rėmėjų pritraukimo skyriaus vadovas","G5",315],["Integracijos atvejo vadybininkas","G3",210],["Integracijos veiklų koordinatorius","G4",245],["Jaunesnysis teisininkas","G2",185],["Jaunimo programos vadovas","G4",280],["Komunikacijos ir marketingo departamento vadovas","G7",395],["Komunikacijos projektų vadovas","G5",295],["Krizių ir ekstremalių situacijų valdymo departamento vadovas","G7",415],["Lėšų pritraukimo departamento vadovas","G7",390],["Lėšų pritraukimo vadybininkas","G2",170],["Lėšų pritraukimo veiklos koordinatorius","G3",225],["Marketingo ir turinio projektų specialistas","G2",195],["Migracijos programos vadovas","G7",370],["Nakvynės namų vadovas","G6",335],["Operacinės parengties (OP) koordinatorius","G5",290],["PM koordinatorius","G4",280],["PVP koordinatorius","G4",280],["Pasirengimo specialistas","G3",235],["Patarėjas tarptautinės humanitarinės teisės klausimais","G4",280],["Pedagogas","G3",205],["Pirmos pagalbos instruktorius","G2",190],["Programų departamento vadovas","G7",405],["Projektų koordinatorius","G3",205],["Projektų skyriaus vadovas","G6",335],["Psichikos sveikatos programos vadovas","G6",335],["Psichologas","G4",275],["Psichologas darbuotojams","G3",230],["Regiono skyriaus vadovas","G6",345],["Rėmėjų išlaikymo vadybininkas","G2",170],["Savanorių koordinatorius","G3",225],["Savanorystės projektų vadovas","G4",280],["Sistemų projektų vadovas","G5",285],["Skyriaus vadovas","G3",235],["Socialinis darbuotojas","G3",230],["Socialinis konsultantas","G3",200],["Socialinis pedagogas","G3",220],["Stebėtojas","G3",225],["Strateginio reagavimo ir partnerysčių vadovas","G5",310],["Tarpkultūrinis mediatorius","G3",210],["Tinklo departamento vadovas","G7",405],["Tinklo procesų koordinatorius","G3",225],["Užimtumo atvejo vadybininkas","G3",210],["Valytojas","G1",130],["Veiklų koordinatorius","G2",195],["Verslo paramos vadovas","G5",295],["Verslo partnerysčių projektų vadovas","G5",290],["Vyresnysis teisininkas","G5",295],["Vyriausiasis buhalteris","G7",380],["Šeimos ryšių atkūrimo koordinatorius","G4",245],["Ūkvedys-budėtojas","G3",200],["Žmogiškųjų išteklių specialistas","G2",195],["Žmogiškųjų išteklių vadovas","G7",390]],"rng":[["G1",1245,1430],["G2",1245,1860],["G3",1720,2180],["G4",2020,2580],["G5",2290,2910],["G6",2550,3250],["G7",3230,4370]],"gb":[["G1",0,159],["G2",160,199],["G3",200,239],["G4",240,284],["G5",285,324],["G6",325,364],["G7",365,475]]};
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const eur=n=>n.toLocaleString('lt-LT').replace(/\s/g,' ')+' €';
+const GB=D.gb;
+const grp=p=>GB.find(g=>p>=g[1]&&p<=g[2])[0];
+const r10=x=>Math.round(x/10)*10;
+const zones=r=>{const s=(r[2]-r[1])/3;return[r[1],r10(r[1]+s),r10(r[1]+2*s),r[2]]};
+
+
+// weights
+const maxW=Math.max(...D.fac.map(f=>f.w));
+document.getElementById('wb').innerHTML='<div class="whead"><span>Veiksnys</span><span></span><span>Svoris</span></div>'+D.fac.map(f=>`<div class="wbar"><span>${esc(f.n)}<em>${esc(f.es)}</em></span><i style="width:${f.w/maxW*100}%"></i><span class="r">${f.w}</span></div>`).join('')+'<p style="font-size:.9rem;color:var(--soft);margin:6px 0 0">Svoris rodo, kiek veiksnys svarbus. Daugiausia sveria atsakomybė, toliau – darbo sudėtingumas ir pastangos.</p>';
+
+// calculator
+const calc=document.getElementById('calc');
+const def=[3,3,3,2,3,1];
+calc.innerHTML=D.fac.map((f,i)=>`<fieldset class="fct"><legend>${esc(f.n)} <small style="font-weight:400;color:var(--soft)">(svoris ${f.w})</small></legend><div class="segrow"><div class="seg">${f.l.map((t,j)=>`<label><input type="radio" name="c${i}" id="c${i}_${j+1}" value="${j+1}"${j+1===def[i]?' checked':''}><span>${j+1}</span></label>`).join('')}</div><span class="pts" id="p${i}"></span></div><p class="desc" id="d${i}"></p></fieldset>`).join('')+'<div class="res" aria-live="polite"><span>Iš viso:</span><strong id="cp"></strong><span id="cg"></span></div>';
+const val=i=>+calc.querySelector(`input[name="c${i}"]:checked`).value;
+const upd=()=>{D.fac.forEach((f,i)=>{document.getElementById('d'+i).textContent=f.l[val(i)-1];document.getElementById('p'+i).innerHTML=`lygis ${val(i)} × svoris ${f.w} = <b>${val(i)*f.w}</b> tšk.`});const p=D.fac.reduce((s,f,i)=>s+f.w*val(i),0);document.getElementById('cp').textContent=p+' tšk.';const g=grp(p);const r=D.rng.find(x=>x[0]===g);document.getElementById('cg').textContent=`→ ${g}, rėžis ${eur(r[1])} – ${eur(r[2])}`};
+calc.addEventListener('change',upd);upd();
+
+// methodology
+document.getElementById('met').innerHTML='<table><thead><tr><th>Veiksnys</th><th class="r">Lygis</th><th>Aprašymas</th><th class="r">Taškai</th></tr></thead><tbody>'+D.fac.map(f=>f.l.map((t,j)=>`<tr><td>${j?'':'<b>'+esc(f.n)+'</b><br><small>svoris '+f.w+'</small>'}</td><td class="r">${j+1}</td><td>${esc(t)}</td><td class="r">${(j+1)*f.w}</td></tr>`).join('')).join('')+'</tbody></table>';
+
+// groups strip
+document.getElementById('gs').innerHTML=GB.map(g=>`<div class="g"><b>${g[0]}</b><small>${g[0]==='G7'?g[1]+'+':g[1]+'–'+g[2]}</small></div>`).join('');
+
+// positions
+const pl=document.getElementById('pl');
+const draw=q=>{q=q.trim().toLowerCase();const rows=D.pos.filter(p=>!q||p[0].toLowerCase().includes(q));pl.innerHTML=rows.length?rows.map(p=>`<tr><td>${esc(p[0])}</td><td>${esc(p[1])}</td><td class="r">${p[2]}</td></tr>`).join(''):'<tr><td colspan="3">Nerasta. Pabandykite trumpesnį žodį.</td></tr>'};
+document.getElementById('q').addEventListener('input',e=>draw(e.target.value));draw('');
+
+// ranges
+const g3=D.rng.find(x=>x[0]==='G3');const z3=zones(g3);
+document.getElementById('g3e').innerHTML=`<span>${eur(z3[0])}</span><span>${eur(z3[1])}</span><span>${eur(z3[2])}</span><span>${eur(z3[3])}</span>`;
+document.getElementById('rt').innerHTML='<table><thead><tr><th>Grupė</th><th class="r">I zona</th><th class="r">II zona</th><th class="r">III zona</th></tr></thead><tbody>'+D.rng.map(r=>{const z=zones(r);return `<tr><td><b>${r[0]}</b></td><td class="r">${eur(z[0])} – ${eur(z[1])}</td><td class="r">${eur(z[1])} – ${eur(z[2])}</td><td class="r">${eur(z[2])} – ${eur(z[3])}</td></tr>`}).join('')+'</tbody></table><p style="font-size:.9rem;color:var(--soft)">Visam etatui, bruto. Dirbant ne visą etatą – proporcingai.</p>';
+}
+
+// tabs
+{const tabs=[...document.querySelectorAll('[role=tab]')];
+const show=(id,focus)=>{tabs.forEach(b=>{const on=b.id===id;b.setAttribute('aria-selected',on);b.tabIndex=on?0:-1;document.getElementById(b.getAttribute('aria-controls')).hidden=!on;if(on&&focus)b.focus()});};
+tabs.forEach((b,i)=>{b.addEventListener('click',()=>{show(b.id);history.replaceState(null,'',({'t-b':'#veiksniai','t-c':'#svoriai'})[b.id]||location.pathname);window.scrollTo(0,document.querySelector('.tabbar').offsetTop)});
+b.addEventListener('keydown',e=>{if(e.key==='ArrowRight'||e.key==='ArrowLeft'){e.preventDefault();const n=tabs[(i+(e.key==='ArrowRight'?1:-1)+tabs.length)%tabs.length];show(n.id,true)}})});
+const goA=()=>show('t-a');document.querySelectorAll('#tab-a a[href^="#"]').forEach(a=>a.addEventListener('click',goA));
+if(location.hash==='#veiksniai')show('t-b');if(location.hash==='#svoriai')show('t-c');}
+</script>
+</body>
+</html>
