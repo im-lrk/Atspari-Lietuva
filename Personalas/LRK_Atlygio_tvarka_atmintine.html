@@ -69,6 +69,7 @@ b{font-weight:600}
 <nav class="tabbar" aria-label="Skiltys"><div class="wrap" role="tablist" id="tabs">
  <button class="tab" role="tab" id="t-a" aria-controls="tab-a" aria-selected="true">Atmintinė</button>
  <button class="tab" role="tab" id="t-b" aria-controls="tab-b" aria-selected="false" tabindex="-1">Veiksniai: ką sako ES ir LT</button>
+ <button class="tab" role="tab" id="t-c" aria-controls="tab-c" aria-selected="false" tabindex="-1">Svoriai: kaip parenkami</button>
 </div></nav>
 <div id="tab-a" role="tabpanel" aria-labelledby="t-a">
 
@@ -384,6 +385,110 @@ ul.ok li::before{content:"";position:absolute;left:4px;top:.45em;width:16px;heig
 </div>
 
 <style>
+.stk{display:flex;height:40px;border-radius:8px;overflow:hidden;margin:4px 0 12px;font-size:.85rem;font-weight:600}
+.stk span{display:flex;align-items:center;justify-content:center;white-space:nowrap;overflow:hidden;color:#fff}
+.s1{background:#9e1b1b}.s2{background:#3f5560}.s3{background:#e0a100;color:#1a1a1a!important}.s4{background:#5f8f55}
+.lg{display:flex;flex-wrap:wrap;gap:6px 16px;font-size:.9rem;margin:6px 0 14px}
+.lg i{display:inline-block;width:14px;height:14px;border-radius:3px;vertical-align:-2px;margin-right:6px}
+.blab{font-weight:600;margin-top:10px}
+.calc{font-size:1.05rem;background:var(--card);border-radius:12px;padding:12px 16px;margin:10px 0}
+</style>
+<div id="tab-c" role="tabpanel" aria-labelledby="t-c" hidden>
+
+<section class="sec wrap" style="border-top:0">
+ <h2><span class="n">?</span>Kas yra svoris</h2>
+ <p class="lead">Svoris parodo, <b>kiek kiekvienas veiksnys svarbus</b> bendrame pareigybės įvertinime.</p>
+ <div class="calc"><div style="white-space:nowrap"><b>taškai = lygis × svoris</b></div></div>
+ <p>Pavyzdys: atsakomybės svoris 30. Pareigybė su 3 lygiu gauna 3 × 30 = <b>90 tšk.</b>, su 5 lygiu – 5 × 30 = <b>150 tšk.</b></p>
+ <div class="key">
+  <p><b>Svarbu:</b> veiksniai turi skirtingą lygių skaičių (atsakomybė – 7, krūvis – 3). Todėl tikrąją veiksnio dalį rodo <b>didžiausias galimas taškų skaičius</b>, ne pats svoris.</p>
+ </div>
+</section>
+
+<section class="sec wrap">
+ <h2><span class="n">§</span>Kur aprašyta, kokie turi būti svoriai</h2>
+ <ul class="ok">
+  <li><b>Įstatyme ir direktyvoje konkrečių svorių nėra.</b> Direktyva sako: svorius nustato darbdavys, pagal tai, kiek veiksnys svarbus darbui.</li>
+  <li>Svoriai turi būti <b>užrašyti ir pagrįsti</b>, o darbuotojų atstovai (jei yra) – su jais supažindinti.</li>
+  <li>Yra <b>rekomendacijos</b>: ES gairės (EIGE) ir Tarptautinės darbo organizacijos (TDO) gidas. Jos nėra privalomos, bet nuo jų nukrypus reikia aiškios priežasties.</li>
+ </ul>
+</section>
+
+<section class="sec wrap">
+ <h2><span class="n">%</span>Mūsų svoriai ir rekomendacijos</h2>
+ <div class="lg"><span><i class="s1"></i>Įgūdžiai</span><span><i class="s2"></i>Atsakomybė</span><span><i class="s3"></i>Pastangos (krūvis)</span><span><i class="s4"></i>Darbo sąlygos</span></div>
+ <div class="blab">LRK (Projektas I)</div>
+ <div class="stk" role="img" aria-label="LRK: įgūdžiai 50 %, atsakomybė 39 %, pastangos 6 %, darbo sąlygos 6 %"><span class="s1" style="width:50%">50 %</span><span class="s2" style="width:39%">39 %</span><span class="s3" style="width:6%">6</span><span class="s4" style="width:5%">6</span></div>
+ <div class="blab">ES gairės (EIGE, 2026)</div>
+ <div class="stk" role="img" aria-label="EIGE: įgūdžiai 40 %, atsakomybė 35 %, pastangos 15 %, darbo sąlygos 10 %"><span class="s1" style="width:40%">40 %</span><span class="s2" style="width:35%">35 %</span><span class="s3" style="width:15%">15 %</span><span class="s4" style="width:10%">10 %</span></div>
+ <p><b>TDO intervalai:</b> įgūdžiai (kvalifikacija) 20–35 %, atsakomybė 25–40 %, pastangos 15–25 %, darbo sąlygos 5–15 %.</p>
+ <details><summary>Lentelė: iš kur gaunasi mūsų procentai</summary><div class="in scroll"><table style="min-width:560px">
+  <thead><tr><th>Mūsų veiksnys</th><th class="r">Svoris</th><th class="r">Lygių</th><th class="r">Maks. tšk.</th><th>ES kriterijus</th></tr></thead><tbody>
+  <tr><td>Išsilavinimas</td><td class="r">15</td><td class="r">5</td><td class="r">75</td><td rowspan="3">Įgūdžiai – 275 tšk. (50 %)</td></tr>
+  <tr><td>Patirtis</td><td class="r">15</td><td class="r">5</td><td class="r">75</td></tr>
+  <tr><td>Sudėtingumas</td><td class="r">25</td><td class="r">5</td><td class="r">125</td></tr>
+  <tr><td>Atsakomybė</td><td class="r">30</td><td class="r">7</td><td class="r">210</td><td>Atsakomybė (39 %)</td></tr>
+  <tr><td>Krūvis</td><td class="r">10</td><td class="r">3</td><td class="r">30</td><td>Pastangos (6 %)</td></tr>
+  <tr><td>Darbo sąlygos</td><td class="r">10</td><td class="r">3</td><td class="r">30</td><td>Darbo sąlygos (6 %)</td></tr>
+  <tr><td><b>Iš viso</b></td><td></td><td></td><td class="r"><b>545</b></td><td></td></tr>
+ </tbody></table></div></details>
+</section>
+
+<section class="sec wrap">
+ <h2><span class="n">1</span>Kodėl Projekte I tokie svoriai</h2>
+ <ul class="ok">
+  <li><b>Atsakomybė – daugiausia.</b> LRK pareigybės labiausiai skiriasi tuo, už kiek žmonių, savanorių, lėšų ir kokio masto veiklą atsakoma.</li>
+  <li><b>Sudėtingumas – antras.</b> Jis atskiria rutininį darbą nuo analitinio ir strateginio.</li>
+  <li><b>Išsilavinimas ir patirtis – po lygiai.</b> Vertinama, ko reikalauja pareigybė, ne ką turi darbuotojas.</li>
+  <li><b>Krūvis ir darbo sąlygos – mažiausiai.</b> Daugelis pareigybių čia panašios, todėl šie veiksniai mažai atskiria pareigybes vieną nuo kitos.</li>
+ </ul>
+ <div class="key"><p><b>Ką svarstome:</b> pastangų (emocinio, protinio, fizinio krūvio) dalis – 6 %. Tai mažiau nei EIGE (15 %) ir žemiau TDO intervalo (15–25 %). Direktyva ypač prašo nenuvertinti emocinio darbo, todėl tai peržiūrėsime <b>Projekte II</b>.</p></div>
+</section>
+
+<section class="sec wrap">
+ <h2><span class="n">2</span>Kaip vertina kiti</h2>
+ <div class="cards4">
+  <div class="c4"><h3>Korn Ferry Hay</h3><p>Labiausiai paplitęs metodas pasaulyje.</p><ul><li>Žinios ir įgūdžiai</li><li>Problemų sprendimas</li><li>Atskaitomybė</li></ul><small>Fiksuotų svorių nėra – taškai skaičiuojami pagal jų lenteles.</small></div>
+  <div class="c4"><h3>Mercer IPE</h3><ul><li>Įtaka organizacijai</li><li>Komunikacija</li><li>Inovacijos (problemų sprendimas)</li><li>Žinios</li><li>Rizika – psichologinės ir fizinės rizikos, sąlygos</li></ul></div>
+  <div class="c4"><h3>ES gairės (EIGE)</h3><ul><li>Įgūdžiai 40 %</li><li>Atsakomybė 35 %</li><li>Pastangos 15 %</li><li>Darbo sąlygos 10 %</li></ul><small>Svoriai – tik pavyzdiniai. Organizacija juos pritaiko, bet turi pagrįsti.</small></div>
+  <div class="c4"><h3>TDO gidas</h3><ul><li>Kvalifikacija 20–35 %</li><li>Atsakomybė 25–40 %</li><li>Pastangos 15–25 %</li><li>Darbo sąlygos 5–15 %</li></ul><small>Įprasti intervalai, ne privalomi dydžiai.</small></div>
+ </div>
+ <p><b>Bendra visiems:</b> išsilavinimas niekur nėra atskiras didelis veiksnys – jis įeina į „žinias“, kurių reikia darbui. Komerciniai metodai daugiausia sveria atsakomybę ir įtaką, ES gairės – įgūdžius ir pastangas.</p>
+</section>
+
+<section class="sec wrap">
+ <h2><span class="n">✓</span>Kaip svorius nustatyti teisingai</h2>
+ <ul class="ok">
+  <li><b>Pirmiausia – svoriai, tik po to – rezultatai.</b> Susitariame dėl svorių dar nematydami, kuri pareigybė į kurią grupę patenka.</li>
+  <li><b>Hierarchija neturi lemti svorių.</b> Veiksnio nesveriame daugiau vien todėl, kad jis būdingas vadovams.</li>
+  <li><b>Rizikų ir krūvio nemažiname</b> vien todėl, kad jie būdingi mažiau apmokamoms pareigybėms.</li>
+  <li><b>Išbandome</b> svorius ir su pareigybėmis, kuriose dirba daugiausia moterys, ir su tomis, kuriose – daugiausia vyrai.</li>
+  <li><b>Užrašome</b> pasirinktus svorius ir priežastis Metodikoje.</li>
+ </ul>
+</section>
+
+<section class="sec wrap">
+ <h2><span class="n">→</span>Kas toliau</h2>
+ <ul class="ok">
+  <li><b>Projektas I</b> – lieka toks, koks pristatytas.</li>
+  <li><b>Projektas II</b> – keli svorių scenarijai šalia vienas kito: dabartinis, artimas ES gairėms ir Personalo pasiūlymas (atsakomybė → krūvis → patirtis → išsilavinimas).</li>
+  <li>Kiekvienam scenarijui parodysime, <b>kurios pareigybės keičia grupę</b> ir kaip keičiasi moterų ir vyrų DU skirtumai.</li>
+ </ul>
+</section>
+
+<section class="sec wrap">
+ <h2><span class="n">i</span>Šaltiniai</h2>
+ <ul class="src">
+  <li><a href="https://eur-lex.europa.eu/legal-content/LT/TXT/?uri=CELEX:32023L0970" target="_blank" rel="noopener">Direktyva (ES) 2023/970</a> – 4 straipsnis, 26 konstatuojamoji dalis.</li>
+  <li><a href="https://eige.europa.eu/sites/default/files/documents/gender-neutral-job-evaluation-and-classification-step-by-step-toolkit.pdf" target="_blank" rel="noopener">EIGE ir EK: lyčiai neutralaus pareigybių vertinimo gairės (2026)</a> – 5 įrankis, numatytieji svoriai.</li>
+  <li><a href="https://www.ilo.org/publications/promoting-equity-gender-neutral-job-evaluation-equal-pay-step-step-guide" target="_blank" rel="noopener">TDO: „Promoting equity: gender-neutral job evaluation for equal pay“</a> – 7 skyrius.</li>
+  <li><a href="https://www.mercer.com/en-gb/solutions/talent-and-rewards/job-architecture/job-evaluation-ipe" target="_blank" rel="noopener">Mercer IPE</a> veiksniai.</li>
+ </ul>
+</section>
+
+</div>
+
+<style>
 .end{background:var(--red);color:#fff;padding:30px 0;margin-top:10px}
 .end h2{font-size:1.4rem}
 .end ol{margin:0;padding-left:1.3em}
@@ -445,10 +550,10 @@ document.getElementById('rt').innerHTML='<table><thead><tr><th>Grupė</th><th cl
 // tabs
 {const tabs=[...document.querySelectorAll('[role=tab]')];
 const show=(id,focus)=>{tabs.forEach(b=>{const on=b.id===id;b.setAttribute('aria-selected',on);b.tabIndex=on?0:-1;document.getElementById(b.getAttribute('aria-controls')).hidden=!on;if(on&&focus)b.focus()});};
-tabs.forEach((b,i)=>{b.addEventListener('click',()=>{show(b.id);history.replaceState(null,'',b.id==='t-b'?'#veiksniai':location.pathname);window.scrollTo(0,document.querySelector('.tabbar').offsetTop)});
+tabs.forEach((b,i)=>{b.addEventListener('click',()=>{show(b.id);history.replaceState(null,'',({'t-b':'#veiksniai','t-c':'#svoriai'})[b.id]||location.pathname);window.scrollTo(0,document.querySelector('.tabbar').offsetTop)});
 b.addEventListener('keydown',e=>{if(e.key==='ArrowRight'||e.key==='ArrowLeft'){e.preventDefault();const n=tabs[(i+(e.key==='ArrowRight'?1:-1)+tabs.length)%tabs.length];show(n.id,true)}})});
 const goA=()=>show('t-a');document.querySelectorAll('#tab-a a[href^="#"]').forEach(a=>a.addEventListener('click',goA));
-if(location.hash==='#veiksniai')show('t-b');}
+if(location.hash==='#veiksniai')show('t-b');if(location.hash==='#svoriai')show('t-c');}
 </script>
 </body>
 </html>
