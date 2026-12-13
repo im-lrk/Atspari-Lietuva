@@ -1,0 +1,858 @@
+<!DOCTYPE html>
+<html lang="lt">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Komerciniai mokymai · 2026</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.min.js"></script>
+<style>
+:root {
+  --red:      #E30613;
+  --black:    #1A1A1A;
+  --teal:     #2471A3;
+  --cyan:     #17A589;
+  --orange:   #E67E22;
+  --amber:    #D4AC0D;
+  --green:    #1E8449;
+  --gray-05:  #F7F7F7;
+  --gray-10:  #E8E8E8;
+  --gray-30:  #C7C7C7;
+  --gray-50:  #7A7A7A;
+  --gray-80:  #2B2B2B;
+  --font:     'Inter', sans-serif;
+}
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+body { font-family: var(--font); background: var(--gray-05); color: var(--gray-80); }
+
+/* HEADER — white top bar with official logo */
+.lrk-topbar { background: #fff; border-bottom: 1px solid var(--gray-10); padding: 14px 36px; display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 8px; }
+.lrk-logo-img { height: 34px; width: auto; display: block; }
+.lrk-topbar-right { font-size: 12.5px; font-weight: 700; letter-spacing: .6px; text-transform: uppercase; color: var(--gray-50); }
+
+/* Red title band */
+.title-band { background: var(--red); padding: 16px 36px; }
+.title-band-inner { max-width: 1340px; margin: 0 auto; }
+.title-band h1 { font-size: 23px; font-weight: 800; color: #fff; letter-spacing: -.2px; display:flex; align-items:center; flex-wrap:wrap; gap:10px; }
+.period-badge { display: inline-block; background: rgba(255,255,255,.16); border: 1.5px solid rgba(255,255,255,.55); color: #fff; font-size: 13px; font-weight: 800; padding: 3px 11px; letter-spacing: .3px; }
+
+/* Segmented black/white tabs */
+.tabbar { background: #fff; border-bottom: 1px solid var(--gray-10); padding: 12px 36px; display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 10px; }
+.tabbar-inner { display: flex; align-items: center; gap: 18px; flex-wrap: wrap; max-width: 1340px; margin: 0 auto; width: 100%; justify-content: space-between; }
+.seg { display: inline-flex; border: 2px solid var(--black); }
+.seg-btn { padding: 8px 24px; font-size: 13px; font-weight: 800; letter-spacing: .5px; text-transform: uppercase; cursor: pointer; background: #fff; color: var(--black); border-right: 2px solid var(--black); transition: all .12s; user-select: none; }
+.seg-btn:last-child { border-right: none; }
+.seg-btn:hover { background: var(--gray-05); }
+.seg-btn.active { background: var(--black); color: #fff; }
+.ext-link { text-decoration: none; font-size: 12.5px; font-weight: 700; letter-spacing: .3px; color: var(--gray-80); border-bottom: 1.5px solid var(--red); padding-bottom: 1px; white-space: nowrap; }
+.ext-link:hover { color: var(--red); }
+
+/* PAGE */
+.page { padding: 22px 36px 44px; max-width: 1340px; margin: 0 auto; }
+.page-title { margin-bottom: 18px; }
+.page-title h1 { font-size: 18px; font-weight: 800; color: var(--black); letter-spacing: -.2px; display:flex; align-items:center; gap:10px; flex-wrap:wrap; }
+.page-title h1 span { display:inline-block; background: var(--black); color:#fff; font-size: 13px; font-weight: 800; padding: 3px 10px; letter-spacing:.3px; }
+.page-title .meta { font-size: 13.5px; color: var(--gray-50); margin-top: 3px; }
+
+/* KPI STRIP */
+.kpi-strip { display: grid; grid-template-columns: repeat(6,1fr); gap: 9px; margin-bottom: 18px; }
+.kpi { background: white; border-radius: 0; padding: 12px 14px 11px; border: 1px solid var(--gray-10); border-top: 3px solid var(--gray-30); }
+.kpi.c-red    { border-top-color: var(--red); }
+.kpi.c-blue   { border-top-color: var(--teal); }
+.kpi.c-cyan   { border-top-color: var(--cyan); }
+.kpi.c-orange { border-top-color: var(--orange); }
+.kpi.c-amber  { border-top-color: var(--amber); }
+.kpi.c-green  { border-top-color: var(--green); }
+.kpi-lbl { font-size: 12.5px; font-weight: 700; text-transform: uppercase; letter-spacing: .5px; color: var(--gray-80); margin-bottom: 4px; }
+.kpi-val { font-size: 24px; font-weight: 900; line-height: 1; color: var(--gray-80); }
+.kpi-val.red   { color: var(--red); }
+.kpi-val.green { color: var(--green); }
+.kpi-sub { font-size: 11.5px; color: var(--gray-50); margin-top: 3px; line-height:1.35; }
+
+/* CARDS */
+.card { background: white; border-radius: 0; border: 1px solid var(--gray-10); box-shadow: none; overflow: hidden; }
+.card-head { padding: 10px 16px 9px; border-bottom: 2px solid var(--black); display: flex; align-items: center; justify-content: space-between; flex-wrap:wrap; gap:4px; }
+.card-title { font-size: 13.5px; font-weight: 700; text-transform: uppercase; letter-spacing: .4px; color: var(--gray-80); }
+.card-sub { font-size:12px; color:var(--gray-50); }
+.card-body  { padding: 13px 16px; }
+.row-2 { display:grid; grid-template-columns:1fr 1fr; gap:14px; margin-bottom:14px; }
+.row-2-uneven { display:grid; grid-template-columns:0.72fr 1.28fr; gap:14px; margin-bottom:14px; }
+.stack { display:flex; flex-direction:column; gap:14px; margin-bottom:18px; }
+.body-grid { display: grid; grid-template-columns: 1.15fr 1fr; gap: 18px; align-items: start; margin-bottom: 18px; }
+
+/* DATA TABLE under charts */
+.dt-wrap { overflow-x: auto; }
+.dt { width: 100%; border-collapse: collapse; margin-top: 8px; font-size: 12.5px; }
+.dt td, .dt th { padding: 4px 6px; text-align: center; border: 1px solid var(--gray-10); white-space: nowrap; }
+.dt th { background: var(--gray-05); color: var(--gray-80); font-weight: 700; font-size: 12px; text-transform: uppercase; letter-spacing: .3px; }
+.dt td:first-child, .dt th:first-child { text-align: left; color: var(--gray-50); font-weight: 600; background: var(--gray-05); width: 110px; }
+.dt-wide { font-size: 12px; }
+.dt-wide td, .dt-wide th { padding: 5px 4px; }
+.dt-wide td:first-child, .dt-wide th:first-child { width: 92px; }
+
+/* STATUS-STYLE TABLE (dot + bar) */
+.st-table { width: 100%; border-collapse: collapse; }
+.st-table tr { border-bottom: 1px solid var(--gray-10); }
+.st-table tr:last-child { border-bottom: none; }
+.st-table td { padding: 8px 4px; font-size: 14px; vertical-align: middle; }
+.st-dot { display: inline-block; width: 9px; height: 9px; border-radius: 50%; margin-right: 7px; }
+.st-count { font-weight: 700; text-align: right; white-space: nowrap; width: 56px; }
+.st-pct   { font-size: 13px; color: var(--gray-80); text-align: right; white-space: nowrap; width: 48px; }
+.st-bar-td { width: 90px; padding-left: 10px; }
+.st-bar-bg { background: var(--gray-10); border-radius: 0; height: 5px; overflow: hidden; }
+.st-bar-fg { height: 100%; border-radius: 0; }
+.st-total td { font-weight: 700; border-top: 2px solid var(--black) !important; padding-top: 8px; }
+.st-table .st-total { border-bottom: none; }
+
+/* Insights */
+.insight-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 9px; }
+.insight { background: var(--gray-05); border-radius: 0; padding: 11px 13px; border: 1px solid var(--gray-10); border-top: 3px solid var(--gray-30); }
+.insight.i-blue   { border-top-color: var(--teal); }
+.insight.i-orange { border-top-color: var(--orange); }
+.insight.i-green  { border-top-color: var(--green); }
+.insight.i-amber  { border-top-color: var(--amber); }
+.insight-pct { font-size: 28px; font-weight: 900; line-height: 1; }
+.insight-pct.blue   { color: var(--teal); }
+.insight-pct.orange { color: var(--orange); }
+.insight-pct.green  { color: var(--green); }
+.insight-pct.amber  { color: #97740E; }
+.insight-lbl { font-size: 12.5px; color: var(--gray-80); margin-top: 3px; line-height: 1.35; }
+.insight-formula { font-size: 11.5px; color: var(--gray-50); margin-top: 2px; }
+
+.note-box { background: var(--gray-05); border-radius: 0; padding: 11px 14px; font-size: 13px; color: var(--gray-80); line-height: 1.55; border-left: 3px solid var(--black); margin-top:10px; }
+.note-box.warn { border-left-color: var(--amber); background:#FEF9E7; color:#7D6608; }
+.note-box strong { color: var(--black); }
+.note-box.warn strong { color:#7D6608; }
+
+.footer { margin-top: 24px; padding-top: 12px; border-top: 1px solid var(--gray-10); font-size: 13px; color: var(--gray-50); display: flex; gap: 18px; flex-wrap: wrap; max-width:1340px; margin-left:auto; margin-right:auto; padding-left:36px; padding-right:36px; }
+.footer strong { color: var(--gray-80); }
+
+.d-view { display: none; }
+.d-view.active { display: block; }
+
+@media (max-width: 1000px){
+  .kpi-strip{ grid-template-columns: repeat(3,1fr); }
+  .row-2, .body-grid, .insight-grid { grid-template-columns: 1fr; }
+}
+</style>
+</head>
+<body>
+
+<div class="lrk-topbar">
+  <svg class="lrk-logo-img" viewBox="0 0 212 69" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Lietuvos Raudonasis Kryžius">
+    <path fill-rule="evenodd" clip-rule="evenodd" d="M98.3613 5.03389V17.3265H101.771V5.03389H98.3613ZM98.7695 2.94511C99.1323 3.28123 99.5671 3.4493 100.074 3.4493C100.581 3.4493 101.013 3.28123 101.37 2.94511C101.733 2.60364 101.915 2.19549 101.915 1.72065C101.915 1.25114 101.733 0.848319 101.37 0.512193C101.013 0.170731 100.581 0 100.074 0C99.5671 0 99.1323 0.170731 98.7695 0.512193C98.412 0.848319 98.2333 1.25114 98.2333 1.72065C98.2333 2.19549 98.412 2.60364 98.7695 2.94511ZM124.509 7.59485V5.03389H122.196V2.08878H118.787V5.03389H117.106V7.59485H118.787V13.9973C118.782 14.8029 118.95 15.4698 119.291 15.998C119.633 16.5262 120.11 16.9157 120.724 17.1664C121.343 17.4172 122.063 17.5266 122.885 17.4946C123.327 17.4786 123.704 17.4332 124.013 17.3585C124.322 17.2892 124.563 17.2278 124.733 17.1744L124.197 14.6375C124.112 14.6535 123.989 14.6775 123.829 14.7095C123.669 14.7362 123.509 14.7495 123.349 14.7495C123.119 14.7495 122.917 14.7149 122.74 14.6455C122.57 14.5761 122.436 14.4561 122.34 14.2854C122.244 14.1093 122.196 13.8639 122.196 13.5491V7.59485H124.509ZM159.112 17.5665C157.869 17.5665 156.793 17.3024 155.886 16.7742C154.985 16.2407 154.289 15.4991 153.798 14.5494C153.307 13.5944 153.061 12.4873 153.061 11.2282C153.061 9.95835 153.307 8.8486 153.798 7.89891C154.289 6.94389 154.985 6.20228 155.886 5.67408C156.793 5.14055 157.869 4.87378 159.112 4.87378C160.355 4.87378 161.427 5.14055 162.329 5.67408C163.236 6.20228 163.935 6.94389 164.426 7.89891C164.917 8.8486 165.162 9.95835 165.162 11.2282C165.162 12.4873 164.917 13.5944 164.426 14.5494C163.935 15.4991 163.236 16.2407 162.329 16.7742C161.427 17.3024 160.355 17.5665 159.112 17.5665ZM159.128 14.9256C159.693 14.9256 160.165 14.7655 160.544 14.4454C160.923 14.1199 161.208 13.6771 161.401 13.1169C161.598 12.5567 161.697 11.9191 161.697 11.2042C161.697 10.4892 161.598 9.85165 161.401 9.29144C161.208 8.73123 160.923 8.28839 160.544 7.96294C160.165 7.63748 159.693 7.47476 159.128 7.47476C158.557 7.47476 158.077 7.63748 157.687 7.96294C157.303 8.28839 157.012 8.73123 156.815 9.29144C156.623 9.85165 156.527 10.4892 156.527 11.2042C156.527 11.9191 156.623 12.5567 156.815 13.1169C157.012 13.6771 157.303 14.1199 157.687 14.4454C158.077 14.7655 158.557 14.9256 159.128 14.9256ZM177.607 8.5392L174.486 8.73127C174.433 8.46451 174.318 8.22442 174.142 8.011C173.966 7.79225 173.734 7.61886 173.446 7.49081C173.163 7.35742 172.824 7.29073 172.429 7.29073C171.901 7.29073 171.455 7.40278 171.093 7.62686C170.73 7.84561 170.548 8.13905 170.548 8.50719C170.548 8.80063 170.666 9.04873 170.901 9.25147C171.135 9.45421 171.538 9.61694 172.109 9.73965L174.334 10.1878C175.529 10.4332 176.42 10.8281 177.007 11.3723C177.594 11.9165 177.887 12.6314 177.887 13.5171C177.887 14.3227 177.65 15.0296 177.175 15.6379C176.705 16.2461 176.06 16.7209 175.238 17.0624C174.422 17.3985 173.48 17.5666 172.413 17.5666C170.786 17.5666 169.489 17.2278 168.524 16.5502C167.563 15.8673 167 14.9389 166.835 13.7652L170.188 13.5891C170.29 14.0853 170.535 14.4641 170.925 14.7255C171.314 14.9816 171.813 15.1097 172.421 15.1097C173.019 15.1097 173.499 14.995 173.862 14.7655C174.23 14.5308 174.417 14.2293 174.422 13.8612C174.417 13.5518 174.286 13.2983 174.03 13.1009C173.774 12.8982 173.379 12.7434 172.845 12.6367L170.717 12.2126C169.516 11.9725 168.622 11.5563 168.036 10.9641C167.454 10.3719 167.163 9.61694 167.163 8.69926C167.163 7.90963 167.377 7.22938 167.803 6.6585C168.236 6.08762 168.841 5.64745 169.62 5.338C170.404 5.02855 171.322 4.87383 172.373 4.87383C173.926 4.87383 175.148 5.20195 176.039 5.8582C176.935 6.51444 177.458 7.40811 177.607 8.5392ZM147.912 17.3266L152.21 5.03394H148.601L146.056 13.8292H145.928L143.375 5.03394H139.773L144.071 17.3266H147.912ZM134.613 12.0926V5.03394H138.023V17.3266H134.749V15.0937H134.621C134.344 15.814 133.882 16.3929 133.237 16.8304C132.597 17.2679 131.815 17.4866 130.892 17.4866C130.07 17.4866 129.347 17.2999 128.723 16.9264C128.099 16.5529 127.611 16.0221 127.259 15.3338C126.912 14.6455 126.736 13.8212 126.73 12.8609V5.03394H130.14V12.2526C130.145 12.9783 130.34 13.5518 130.724 13.9733C131.108 14.3948 131.623 14.6055 132.268 14.6055C132.679 14.6055 133.063 14.5122 133.421 14.3254C133.778 14.1334 134.066 13.8506 134.285 13.4771C134.509 13.1036 134.619 12.6421 134.613 12.0926ZM110.104 17.5665C108.84 17.5665 107.751 17.3104 106.839 16.7983C105.932 16.2807 105.233 15.5498 104.742 14.6054C104.251 13.6557 104.006 12.5327 104.006 11.2362C104.006 9.97169 104.251 8.86194 104.742 7.90692C105.233 6.95189 105.924 6.20761 106.815 5.67408C107.711 5.14055 108.762 4.87378 109.968 4.87378C110.779 4.87378 111.534 5.00449 112.233 5.26593C112.937 5.52202 113.551 5.90883 114.074 6.42636C114.602 6.94389 115.013 7.5948 115.306 8.3791C115.599 9.15805 115.746 10.0704 115.746 11.1161V12.0525H107.375V12.0605C107.375 12.6687 107.487 13.1942 107.711 13.6371C107.941 14.0799 108.263 14.4214 108.679 14.6615C109.096 14.9015 109.589 15.0216 110.16 15.0216C110.539 15.0216 110.886 14.9682 111.2 14.8615C111.515 14.7548 111.785 14.5948 112.009 14.3813C112.233 14.1679 112.404 13.9065 112.521 13.5971L115.674 13.8051C115.514 14.5628 115.186 15.2243 114.69 15.7899C114.199 16.3501 113.564 16.7876 112.785 17.1024C112.011 17.4118 111.118 17.5665 110.104 17.5665ZM107.378 9.93968H112.537C112.537 9.44883 112.43 9.014 112.217 8.63519C112.003 8.25638 111.707 7.96027 111.328 7.74686C110.955 7.52811 110.52 7.41873 110.024 7.41873C109.506 7.41873 109.048 7.53878 108.647 7.77887C108.253 8.01362 107.943 8.33108 107.719 8.73123C107.512 9.09545 107.399 9.49827 107.378 9.93968ZM85.6385 17.3265V0.936373H89.1039V14.4695H96.1305V17.3265H85.6385ZM208.599 31.9319L211.72 31.7398C211.571 30.6087 211.048 29.7151 210.152 29.0588C209.261 28.4026 208.039 28.0745 206.486 28.0745C205.435 28.0745 204.517 28.2292 203.733 28.5386C202.954 28.8481 202.349 29.2883 201.916 29.8591C201.49 30.43 201.276 31.1103 201.276 31.8999C201.276 32.8176 201.567 33.5725 202.149 34.1647C202.735 34.757 203.629 35.1731 204.83 35.4132L206.958 35.8374C207.492 35.9441 207.887 36.0988 208.143 36.3016C208.399 36.499 208.53 36.7524 208.535 37.0618C208.53 37.43 208.343 37.7314 207.975 37.9662C207.612 38.1956 207.132 38.3103 206.534 38.3103C205.926 38.3103 205.427 38.1823 205.038 37.9262C204.648 37.6647 204.403 37.2859 204.301 36.7897L200.948 36.9658C201.114 38.1396 201.676 39.0679 202.637 39.7508C203.602 40.4284 204.899 40.7672 206.526 40.7672C207.593 40.7672 208.535 40.5992 209.351 40.263C210.173 39.9216 210.818 39.4467 211.288 38.8385C211.763 38.2303 212 37.5233 212 36.7177C212 35.832 211.707 35.1171 211.12 34.5729C210.533 34.0287 209.642 33.6339 208.447 33.3885L206.222 32.9403C205.651 32.8176 205.248 32.6549 205.014 32.4521C204.779 32.2494 204.661 32.0013 204.661 31.7078C204.661 31.3397 204.843 31.0462 205.206 30.8275C205.569 30.6034 206.014 30.4914 206.542 30.4914C206.937 30.4914 207.276 30.5581 207.559 30.6914C207.847 30.8195 208.079 30.9929 208.255 31.2116C208.431 31.4251 208.546 31.6651 208.599 31.9319ZM195.352 40.5272V28.2346H198.761V40.5272H195.352ZM197.064 26.65C196.558 26.65 196.123 26.482 195.76 26.1458C195.402 25.8044 195.224 25.3962 195.224 24.9214C195.224 24.4519 195.402 24.049 195.76 23.7129C196.123 23.3715 196.558 23.2007 197.064 23.2007C197.571 23.2007 198.003 23.3715 198.361 23.7129C198.724 24.049 198.905 24.4519 198.905 24.9214C198.905 25.3962 198.724 25.8044 198.361 26.1458C198.003 26.482 197.571 26.65 197.064 26.65ZM189.804 31.9319L192.925 31.7398C192.776 30.6087 192.253 29.7151 191.357 29.0588C190.466 28.4026 189.244 28.0745 187.691 28.0745C186.64 28.0745 185.723 28.2292 184.938 28.5386C184.159 28.8481 183.554 29.2883 183.122 29.8591C182.695 30.43 182.481 31.1103 182.481 31.8999C182.481 32.8176 182.772 33.5725 183.354 34.1647C183.941 34.757 184.834 35.1731 186.035 35.4132L188.163 35.8374C188.697 35.9441 189.092 36.0988 189.348 36.3016C189.604 36.499 189.735 36.7524 189.74 37.0618C189.735 37.43 189.548 37.7314 189.18 37.9662C188.817 38.1956 188.337 38.3103 187.739 38.3103C187.131 38.3103 186.632 38.1823 186.243 37.9262C185.853 37.6647 185.608 37.2859 185.506 36.7897L182.153 36.9658C182.319 38.1396 182.881 39.0679 183.842 39.7508C184.808 40.4284 186.104 40.7672 187.731 40.7672C188.798 40.7672 189.74 40.5992 190.556 40.263C191.378 39.9216 192.024 39.4467 192.493 38.8385C192.968 38.2303 193.205 37.5233 193.205 36.7177C193.205 35.832 192.912 35.1171 192.325 34.5729C191.738 34.0287 190.847 33.6339 189.652 33.3885L187.427 32.9403C186.856 32.8176 186.453 32.6549 186.219 32.4521C185.984 32.2494 185.867 32.0013 185.867 31.7078C185.867 31.3397 186.048 31.0462 186.411 30.8275C186.774 30.6034 187.219 30.4914 187.747 30.4914C188.142 30.4914 188.481 30.5581 188.764 30.6914C189.052 30.8195 189.284 30.9929 189.46 31.2116C189.636 31.4251 189.751 31.6651 189.804 31.9319ZM173.129 40.7593C172.345 40.7593 171.646 40.6233 171.033 40.3512C170.419 40.0737 169.934 39.6656 169.576 39.1267C169.224 38.5825 169.048 37.9049 169.048 37.0939C169.048 36.411 169.173 35.8375 169.424 35.3733C169.675 34.9091 170.016 34.5356 170.448 34.2529C170.881 33.9701 171.371 33.7567 171.921 33.6126C172.476 33.4686 173.057 33.3672 173.666 33.3085C174.381 33.2338 174.957 33.1645 175.394 33.1004C175.832 33.0311 176.149 32.9297 176.347 32.7963C176.544 32.6629 176.643 32.4655 176.643 32.2041V32.1561C176.643 31.6492 176.483 31.2571 176.163 30.9796C175.848 30.7022 175.4 30.5635 174.818 30.5635C174.204 30.5635 173.716 30.6995 173.353 30.9716C172.991 31.2384 172.751 31.5745 172.633 31.98L169.48 31.7239C169.64 30.977 169.955 30.3314 170.424 29.7872C170.894 29.2377 171.499 28.8162 172.241 28.5227C172.988 28.2239 173.852 28.0745 174.834 28.0745C175.517 28.0745 176.171 28.1546 176.795 28.3146C177.424 28.4747 177.982 28.7228 178.467 29.0589C178.958 29.395 179.345 29.8272 179.628 30.3554C179.911 30.8783 180.052 31.5052 180.052 32.2361V40.5272H176.819V38.8226H176.723C176.525 39.2067 176.261 39.5455 175.93 39.839C175.6 40.1271 175.202 40.3538 174.738 40.5192C174.274 40.6793 173.738 40.7593 173.129 40.7593ZM174.106 38.4064C174.607 38.4064 175.05 38.3077 175.434 38.1103C175.818 37.9076 176.12 37.6355 176.339 37.294C176.557 36.9525 176.667 36.5657 176.667 36.1336V34.8291C176.56 34.8984 176.413 34.9625 176.227 35.0212C176.045 35.0745 175.84 35.1252 175.61 35.1732C175.381 35.2159 175.151 35.2559 174.922 35.2933C174.693 35.3253 174.485 35.3546 174.298 35.3813C173.898 35.44 173.548 35.5333 173.249 35.6614C172.951 35.7894 172.719 35.9628 172.553 36.1816C172.388 36.395 172.305 36.6618 172.305 36.9819C172.305 37.4461 172.473 37.8009 172.809 38.0463C173.151 38.2864 173.583 38.4064 174.106 38.4064ZM159.014 40.5271V33.4205C159.019 32.8923 159.118 32.4414 159.31 32.068C159.507 31.6892 159.779 31.401 160.126 31.2036C160.478 31.0062 160.884 30.9075 161.343 30.9075C162.025 30.9075 162.562 31.1209 162.951 31.5478C163.341 31.9693 163.533 32.5561 163.527 33.3084V40.5271H166.937V32.7002C166.937 31.7452 166.761 30.9235 166.408 30.2353C166.056 29.5417 165.563 29.0081 164.928 28.6347C164.293 28.2612 163.549 28.0745 162.695 28.0745C161.783 28.0745 161.006 28.2852 160.366 28.7067C159.726 29.1229 159.27 29.6884 158.998 30.4033H158.854V28.2345H155.604V40.5271H159.014ZM147.337 40.7672C146.094 40.7672 145.019 40.5031 144.112 39.9749C143.21 39.4414 142.514 38.6998 142.023 37.7501C141.532 36.7951 141.287 35.688 141.287 34.4288C141.287 33.159 141.532 32.0493 142.023 31.0996C142.514 30.1446 143.21 29.403 144.112 28.8748C145.019 28.3412 146.094 28.0745 147.337 28.0745C148.58 28.0745 149.653 28.3412 150.554 28.8748C151.461 29.403 152.16 30.1446 152.651 31.0996C153.142 32.0493 153.388 33.159 153.388 34.4288C153.388 35.688 153.142 36.7951 152.651 37.7501C152.16 38.6998 151.461 39.4414 150.554 39.9749C149.653 40.5031 148.58 40.7672 147.337 40.7672ZM147.353 38.1262C147.919 38.1262 148.391 37.9662 148.77 37.6461C149.149 37.3206 149.434 36.8778 149.626 36.3176C149.824 35.7573 149.922 35.1198 149.922 34.4048C149.922 33.6899 149.824 33.0523 149.626 32.4921C149.434 31.9319 149.149 31.4891 148.77 31.1636C148.391 30.8382 147.919 30.6754 147.353 30.6754C146.782 30.6754 146.302 30.8382 145.913 31.1636C145.529 31.4891 145.238 31.9319 145.04 32.4921C144.848 33.0523 144.752 33.6899 144.752 34.4048C144.752 35.1198 144.848 35.7573 145.04 36.3176C145.238 36.8778 145.529 37.3206 145.913 37.6461C146.302 37.9662 146.782 38.1262 147.353 38.1262ZM129.449 40.0071C130.207 40.4872 131.052 40.7273 131.986 40.7273C132.648 40.7273 133.208 40.618 133.667 40.3992C134.131 40.1805 134.507 39.9057 134.795 39.5749C135.088 39.2388 135.315 38.9 135.475 38.5585H135.619V40.5273H138.981V24.1371H135.579V30.2994H135.475C135.326 29.9686 135.107 29.6325 134.819 29.291C134.536 28.9442 134.163 28.6561 133.699 28.4267C133.24 28.192 132.666 28.0746 131.978 28.0746C131.076 28.0746 130.247 28.3093 129.489 28.7788C128.737 29.243 128.134 29.9446 127.68 30.8836C127.227 31.8173 127 32.9884 127 34.3969C127 35.7681 127.219 36.9259 127.656 37.8703C128.099 38.8093 128.697 39.5215 129.449 40.0071ZM134.459 37.5661C134.08 37.8649 133.616 38.0143 133.066 38.0143C132.506 38.0143 132.034 37.8623 131.65 37.5581C131.271 37.2487 130.98 36.8219 130.777 36.2777C130.58 35.7281 130.481 35.0959 130.481 34.3809C130.481 33.6713 130.58 33.0471 130.777 32.5082C130.975 31.9694 131.266 31.5479 131.65 31.2438C132.034 30.9397 132.506 30.7876 133.066 30.7876C133.616 30.7876 134.083 30.9343 134.467 31.2278C134.851 31.5212 135.144 31.9374 135.347 32.4762C135.55 33.0151 135.651 33.65 135.651 34.3809C135.651 35.1119 135.547 35.7495 135.339 36.2937C135.136 36.8379 134.843 37.262 134.459 37.5661ZM121.32 35.2933V28.2346H124.73V40.5272H121.456V38.2944H121.328C121.051 39.0147 120.589 39.5936 119.944 40.0311C119.304 40.4685 118.522 40.6873 117.599 40.6873C116.777 40.6873 116.054 40.5006 115.43 40.1271C114.806 39.7536 114.318 39.2227 113.966 38.5345C113.619 37.8462 113.443 37.0219 113.437 36.0616V28.2346H116.847V35.4533C116.852 36.1789 117.047 36.7525 117.431 37.174C117.815 37.5955 118.33 37.8062 118.975 37.8062C119.386 37.8062 119.77 37.7128 120.128 37.5261C120.485 37.334 120.773 37.0513 120.992 36.6778C121.216 36.3043 121.326 35.8428 121.32 35.2933ZM101.773 40.3512C102.386 40.6233 103.085 40.7593 103.869 40.7593C104.478 40.7593 105.014 40.6793 105.478 40.5192C105.942 40.3538 106.34 40.1271 106.67 39.839C107.001 39.5455 107.265 39.2067 107.463 38.8226H107.559V40.5272H110.792V32.2361C110.792 31.5052 110.651 30.8783 110.368 30.3554C110.085 29.8272 109.698 29.395 109.207 29.0589C108.722 28.7228 108.164 28.4747 107.535 28.3146C106.911 28.1546 106.257 28.0745 105.574 28.0745C104.592 28.0745 103.728 28.2239 102.981 28.5227C102.239 28.8162 101.634 29.2377 101.164 29.7872C100.695 30.3314 100.38 30.977 100.22 31.7239L103.373 31.98C103.491 31.5745 103.731 31.2384 104.093 30.9716C104.456 30.6995 104.944 30.5635 105.558 30.5635C106.14 30.5635 106.588 30.7022 106.903 30.9796C107.223 31.2571 107.383 31.6492 107.383 32.1561V32.2041C107.383 32.4655 107.284 32.6629 107.087 32.7963C106.889 32.9297 106.572 33.0311 106.134 33.1004C105.697 33.1645 105.121 33.2338 104.406 33.3085C103.797 33.3672 103.216 33.4686 102.661 33.6126C102.111 33.7567 101.621 33.9701 101.188 34.2529C100.756 34.5356 100.415 34.9091 100.164 35.3733C99.9132 35.8375 99.7879 36.411 99.7879 37.0939C99.7879 37.9049 99.9639 38.5825 100.316 39.1267C100.674 39.6656 101.159 40.0737 101.773 40.3512ZM106.174 38.1103C105.79 38.3077 105.347 38.4064 104.846 38.4064C104.323 38.4064 103.891 38.2864 103.549 38.0463C103.213 37.8009 103.045 37.4461 103.045 36.9819C103.045 36.6618 103.128 36.395 103.293 36.1816C103.459 35.9628 103.691 35.7894 103.989 35.6614C104.288 35.5333 104.638 35.44 105.038 35.3813C105.225 35.3546 105.433 35.3253 105.662 35.2933C105.891 35.2559 106.121 35.2159 106.35 35.1732C106.58 35.1252 106.785 35.0745 106.967 35.0212C107.153 34.9625 107.3 34.8984 107.407 34.8291V36.1336C107.407 36.5657 107.297 36.9525 107.079 37.294C106.86 37.6355 106.558 37.9076 106.174 38.1103ZM85.6385 40.5273V24.1371H92.105C93.3428 24.1371 94.3992 24.3585 95.2742 24.8013C96.1545 25.2388 96.8241 25.8604 97.2829 26.666C97.7471 27.4663 97.9792 28.408 97.9792 29.4911C97.9792 30.5795 97.7444 31.5159 97.2749 32.3002C96.8054 33.0791 96.1252 33.6767 95.2342 34.0928C95.1853 34.1158 95.1359 34.1381 95.0859 34.1598L98.5634 40.5273H94.738L91.6334 34.7171H89.1039V40.5273H85.6385ZM89.1039 31.932H91.4567C92.1183 31.932 92.6679 31.8413 93.1054 31.6599C93.5429 31.4785 93.8683 31.2064 94.0817 30.8436C94.3005 30.4808 94.4098 30.03 94.4098 29.4911C94.4098 28.9469 94.3005 28.4881 94.0817 28.1146C93.8683 27.7411 93.5402 27.4583 93.0974 27.2663C92.6599 27.0689 92.1076 26.9702 91.4407 26.9702H89.1039V31.932ZM164.054 55.2047L167.175 55.0127C167.026 53.8816 166.503 52.9879 165.607 52.3317C164.716 51.6754 163.494 51.3473 161.941 51.3473C160.89 51.3473 159.972 51.502 159.188 51.8115C158.409 52.1209 157.804 52.5611 157.371 53.132C156.945 53.7028 156.731 54.3831 156.731 55.1727C156.731 56.0904 157.022 56.8454 157.604 57.4376C158.19 58.0298 159.084 58.4459 160.285 58.686L162.413 59.1102C162.947 59.2169 163.342 59.3716 163.598 59.5744C163.854 59.7718 163.985 60.0252 163.99 60.3347C163.985 60.7028 163.798 61.0042 163.43 61.239C163.067 61.4684 162.587 61.5831 161.989 61.5831C161.381 61.5831 160.882 61.4551 160.493 61.199C160.103 60.9376 159.858 60.5587 159.756 60.0626L156.403 60.2386C156.569 61.4124 157.131 62.3407 158.092 63.0237C159.057 63.7013 160.354 64.0401 161.981 64.0401C163.048 64.0401 163.99 63.872 164.806 63.5359C165.628 63.1944 166.273 62.7196 166.743 62.1113C167.218 61.5031 167.455 60.7962 167.455 59.9905C167.455 59.1049 167.162 58.3899 166.575 57.8457C165.988 57.3015 165.097 56.9067 163.902 56.6613L161.677 56.2131C161.106 56.0904 160.703 55.9277 160.469 55.7249C160.234 55.5222 160.117 55.2741 160.117 54.9806C160.117 54.6125 160.298 54.3191 160.661 54.1003C161.024 53.8762 161.469 53.7642 161.997 53.7642C162.392 53.7642 162.731 53.8309 163.014 53.9643C163.302 54.0923 163.534 54.2657 163.71 54.4845C163.886 54.6979 164.001 54.938 164.054 55.2047ZM150.811 58.566V51.5073H154.22V63.7999H150.947V61.5671H150.819C150.541 62.2874 150.08 62.8663 149.434 63.3038C148.794 63.7413 148.012 63.96 147.089 63.96C146.268 63.96 145.545 63.7733 144.92 63.3998C144.296 63.0263 143.808 62.4955 143.456 61.8072C143.109 61.1189 142.933 60.2946 142.928 59.3343V51.5073H146.337V58.726C146.342 59.4516 146.537 60.0252 146.921 60.4467C147.305 60.8682 147.82 61.0789 148.466 61.0789C148.876 61.0789 149.261 60.9855 149.618 60.7988C149.976 60.6067 150.264 60.324 150.482 59.9505C150.707 59.577 150.816 59.1155 150.811 58.566ZM136.788 51.5073V63.7999H140.197V51.5073H136.788ZM137.196 49.4185C137.559 49.7546 137.994 49.9227 138.501 49.9227C139.008 49.9227 139.44 49.7546 139.797 49.4185C140.16 49.077 140.341 48.6689 140.341 48.194C140.341 47.7245 140.16 47.3217 139.797 46.9856C139.44 46.6441 139.008 46.4734 138.501 46.4734C137.994 46.4734 137.559 46.6441 137.196 46.9856C136.839 47.3217 136.66 47.7245 136.66 48.194C136.66 48.6689 136.839 49.077 137.196 49.4185ZM123.848 63.7999V61.7671L129.867 54.3163V54.2283H124.057V51.5073H133.972V53.7241L128.322 60.9908V61.0789H134.18V63.7999H123.848ZM127.37 46.4014L128.978 48.3541L130.587 46.4014H133.492V46.5134L130.251 50.0347H127.714L124.465 46.5134V46.4014H127.37ZM111.596 68.3056C111.975 68.375 112.38 68.4097 112.812 68.4097C113.655 68.4097 114.376 68.2736 114.973 68.0015C115.571 67.7347 116.064 67.3533 116.454 66.8571C116.849 66.3662 117.161 65.79 117.39 65.1284L122.168 51.5073H118.559L115.99 60.5347H115.862L113.317 51.5073H109.731L114.141 64.1521L113.941 64.6723C113.792 65.0564 113.597 65.3285 113.357 65.4886C113.122 65.6486 112.842 65.7233 112.516 65.7127C112.196 65.702 111.836 65.6353 111.436 65.5126L110.668 68.0575C110.913 68.1589 111.223 68.2416 111.596 68.3056ZM101.112 63.7999V51.5073H104.418V53.6521H104.546C104.77 52.8892 105.146 52.3129 105.674 51.9235C106.202 51.5286 106.81 51.3312 107.499 51.3312C107.669 51.3312 107.854 51.3419 108.051 51.3632C108.248 51.3846 108.422 51.4139 108.571 51.4513V54.4764C108.411 54.4284 108.19 54.3857 107.907 54.3484C107.624 54.311 107.365 54.2923 107.131 54.2923C106.629 54.2923 106.181 54.4017 105.786 54.6205C105.397 54.8339 105.087 55.1327 104.858 55.5168C104.634 55.9009 104.522 56.3438 104.522 56.8453V63.7999H101.112ZM85.6385 47.4098V63.7999H89.1039V59.1422L90.8085 57.0614L95.2982 63.7999H99.4437L93.2894 54.7485L99.3717 47.4098H95.2181L89.3199 54.6365H89.1039V47.4098H85.6385Z" fill="#1A1A1A"/>
+    <rect x="21.4092" y="1.12683" width="21.4096" height="65.3557" fill="#E30613"/>
+    <rect y="43.946" width="21.4096" height="65.3557" transform="rotate(-90 0 43.946)" fill="#E30613"/>
+  </svg>
+  <div class="lrk-topbar-right">LP departamentas</div>
+</div>
+
+<div class="title-band">
+  <div class="title-band-inner">
+    <h1>Komerciniai mokymai</h1>
+  </div>
+</div>
+
+<div class="tabbar">
+  <div class="tabbar-inner">
+    <div class="seg">
+      <div class="seg-btn active" onclick="switchTab('pardavimai',this)">Pardavimai</div>
+      <div class="seg-btn" onclick="switchTab('kontaktai',this)">Kontaktai</div>
+    </div>
+    <a class="ext-link" href="https://script.google.com/macros/s/AKfycbx4XdhbGPA-735vcB3XBvu77SwNuAwrvIBe0C5F3Ht1vlZuJEqv35p0TM2A8Awti4o0fQ/exec?a=6fd28d5d-6441-48e6-b163-49a5f1c2c561" target="_blank" rel="noopener noreferrer">Lektorių grafikas (peržiūra) ↗</a>
+  </div>
+</div>
+
+<!-- ============ PARDAVIMAI ============ -->
+<div class="d-view active" id="dv-pardavimai">
+<div class="page">
+  <div class="page-title">
+    <h1>Komerciniai mokymai <span>2026 1–11 mėn.</span></h1>
+    <div class="meta">Pajamos, mokymų programos ir instruktorių apkrova</div>
+  </div>
+
+  <div class="kpi-strip">
+    <div class="kpi c-red">
+      <div class="kpi-lbl">Bendros pajamos</div>
+      <div class="kpi-val red">156 500 €</div>
+      <div class="kpi-sub">JA 118 766 € · FA 37 615 €</div>
+    </div>
+    <div class="kpi c-blue">
+      <div class="kpi-lbl">Mokymų skaičius</div>
+      <div class="kpi-val">742</div>
+      <div class="kpi-sub">JA 519 · FA 201 · vid. LRK 22</div>
+    </div>
+    <div class="kpi c-cyan">
+      <div class="kpi-lbl">Dalyvių skaičius</div>
+      <div class="kpi-val">8 380</div>
+      <div class="kpi-sub">JA 6 174 · FA 1 969</div>
+    </div>
+    <div class="kpi c-orange">
+      <div class="kpi-lbl">Vid. mokymų vertė</div>
+      <div class="kpi-val">211 €</div>
+      <div class="kpi-sub">156 500 € / 742</div>
+    </div>
+    <div class="kpi c-amber">
+      <div class="kpi-lbl">Geriausias mėnuo</div>
+      <div class="kpi-val">Balandis</div>
+      <div class="kpi-sub">22 864 € · 88 mokymai</div>
+    </div>
+    <div class="kpi c-green">
+      <div class="kpi-lbl">Aktyvūs instruktoriai</div>
+      <div class="kpi-val green">9</div>
+      <div class="kpi-sub">2 atneša 44,5 % pajamų</div>
+    </div>
+  </div>
+
+  <div class="card" style="margin-bottom:18px; border-top:3px solid var(--cyan);">
+    <div class="card-head">
+      <span class="card-title">🔮 Gruodžio (12) eiga pagal Lektorių grafiką</span>
+      <span class="card-sub">Įvykę iki gruodžio 11 d. + jau patvirtinti likę mėnesio mokymai, be atšauktų</span>
+    </div>
+    <div class="card-body">
+      <div class="kpi-strip" style="grid-template-columns:repeat(3,1fr); margin-bottom:14px;">
+        <div class="kpi c-cyan">
+          <div class="kpi-lbl">Mokymai (iki šiol + patvirtinti)</div>
+          <div class="kpi-val">39</div>
+          <div class="kpi-sub">27 įvyko + 12 patvirtinta</div>
+        </div>
+        <div class="kpi c-blue">
+          <div class="kpi-lbl">Dalyviai</div>
+          <div class="kpi-val">424</div>
+          <div class="kpi-sub">284 įvyko + 140 patvirtinta</div>
+        </div>
+        <div class="kpi c-orange">
+          <div class="kpi-lbl">Pajamos</div>
+          <div class="kpi-val">6 765 €</div>
+          <div class="kpi-sub">4 420 € įvyko + 2 345 € patvirtinta</div>
+        </div>
+      </div>
+
+      <div class="row-2" style="margin-bottom:10px;">
+        <div>
+          <div style="font-size:12.5px;font-weight:700;text-transform:uppercase;letter-spacing:.4px;color:var(--gray-80);margin-bottom:6px;">Įvyko vs patvirtinta</div>
+          <div id="dt-forecast-month-holder" class="dt-wrap"></div>
+        </div>
+        <div>
+          <div style="font-size:12.5px;font-weight:700;text-transform:uppercase;letter-spacing:.4px;color:var(--gray-80);margin-bottom:6px;">Pagal mokymų tipą</div>
+          <div id="dt-forecast-type-holder" class="dt-wrap"></div>
+        </div>
+      </div>
+      <div class="note-box" style="margin-top:0;">Gruodis dar nesibaigęs — skaičiai tik didės, lygiai taip pat, kaip lapkritis iš pradžių rodė ~83 suplanuotus mokymus, o galiausiai įvyko 91. <strong>Sausio (2027-01)</strong> grafike jau yra 19 rezervacijų (15 patvirtinta + 4 rezervuota, 232 dalyviai, 3 450 €) — per daug anksti rodyti kaip prognozę, bet rezervacijos jau prasidėjo.</div>
+    </div>
+  </div>
+
+  <div class="card" style="margin-bottom:14px;">
+    <div class="card-head"><span class="card-title">📈 Pajamų dinamika</span><span class="card-sub">€ (stulp.) + mokymų sk. (linija)</span></div>
+    <div class="card-body" style="padding-bottom:10px;padding-top:10px;">
+      <div style="position:relative;height:210px;"><canvas id="chart-revenue"></canvas></div>
+      <div id="dt-revenue-holder" class="dt-wrap"></div>
+    </div>
+  </div>
+
+  <div class="card" style="margin-bottom:14px;">
+    <div class="card-head"><span class="card-title">💶 Pajamų ir dalyvių skilimas: JA vs FA (mėnesiais)</span><span class="card-sub">Juridiniai asmenys (įmonės) vs fiziniai asmenys</span></div>
+    <div class="card-body" style="padding-bottom:10px;padding-top:10px;">
+      <div style="position:relative;height:210px;"><canvas id="chart-jafa"></canvas></div>
+      <div id="dt-jafa-holder" class="dt-wrap"></div>
+      <div class="note-box" style="margin-top:10px;">
+        JA (įmonės) nuosekliai sudaro didžiąją pajamų dalį (vid. ~76 %), bet proporcija svyruoja — rugpjūčio mėn. FA net viršijo JA pajamas (vasaros sezonas, kai individualūs žmonės registruojasi į atvirus kursus, o įmonių užsakymai krenta). Dalyvių vnt. seka tą pačią tendenciją, nes FA grupės paprastai mažesnės, bet dažnesnės vasarą. Šaltinis: LRK_mokymų_apskaita.xlsx (ta pati byla, kaip ir kanalo palyginime KONTAKTAI skirtuke) — mėnesinė suma (737 mokymai, 156 381 €) sutampa su aukščiau esančiu „Bendros pajamos" KPI (742 / 156 500 €) su &lt;1 % skirtumu dėl skirtingo šaltinio (Lektorių grafiko rezervacijų sistema).
+      </div>
+    </div>
+  </div>
+
+  <div class="row-2">
+    <div class="card">
+      <div class="card-head"><span class="card-title">🎓 Mokymų programos</span><span class="card-sub">Pajamos, €</span></div>
+      <div class="card-body" style="padding-bottom:6px;padding-top:10px;">
+        <div style="position:relative;height:200px;"><canvas id="chart-course"></canvas></div>
+        <div id="dt-course-holder" class="dt-wrap"></div>
+      </div>
+    </div>
+    <div class="card">
+      <div class="card-head"><span class="card-title">🏢 Kas užsako</span><span class="card-sub">Įmonė vs pavieniai asmenys</span></div>
+      <div class="card-body" style="padding-bottom:6px;padding-top:10px;">
+        <div style="position:relative;height:200px;"><canvas id="chart-client"></canvas></div>
+        <div id="dt-client-holder" class="dt-wrap"></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="row-2-uneven">
+    <div class="card">
+      <div class="card-head"><span class="card-title">👥 Grupių dydis · € / dalyvis</span><span class="card-sub">Pagal programą</span></div>
+      <div class="card-body" style="padding-bottom:6px;padding-top:10px;">
+        <div style="position:relative;height:190px;"><canvas id="chart-groupsize"></canvas></div>
+        <div id="dt-groupsize-holder" class="dt-wrap"></div>
+        <div class="note-box" style="margin-top:10px;"><strong>Pastebėjimas:</strong> PP paskaita/pristatymas pasiekia daugiausiai žmonių (vid. 32,3 vienuose mokymuose), bet uždirba mažiausiai vienam dalyviui (9,4 €) — platus pasiekiamumas, ne pagrindinis pajamų šaltinis. Vaikų PP ir standartiniai PP mokymai — vertingiausi vienam dalyviui (~22–24 €).</div>
+      </div>
+    </div>
+    <div class="card">
+      <div class="card-head"><span class="card-title">🗺️ Mokymai pagal savivaldybes</span><span class="card-sub">Lektorių grafiko sistema · įvykę mokymai, 8–11 mėn.</span></div>
+      <div class="card-body" style="padding-bottom:6px;padding-top:10px;">
+        <div style="position:relative;height:190px;"><canvas id="chart-municipality"></canvas></div>
+        <div id="dt-municipality-holder" class="dt-wrap"></div>
+        <div class="note-box" style="margin-top:10px;">Sistema registruoja mokymus nuo rugpjūčio — šis pjūvis NE už visus 1–11 mėn., tik už 8–11 mėn. Vilnius ir Rokiškio r. kartu sudaro 63,5 % šio laikotarpio mokymų — Rokiškio r. aukštas skaičius tikėtina dėl vienos didesnės sutarties/serijos tame rajone.</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="body-grid">
+    <div class="card">
+      <div class="card-head">
+        <span class="card-title">🧑‍🏫 Instruktorių apkrova</span>
+        <span class="card-sub">Pajamos, mokymai, dalyviai</span>
+      </div>
+      <div class="card-body" style="padding-top:9px;">
+        <table class="st-table" id="st-instructors"></table>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-head"><span class="card-title">⚡ Pagrindinės įžvalgos</span></div>
+      <div class="card-body">
+        <div class="insight-grid">
+          <div class="insight i-orange">
+            <div class="insight-pct orange">44,5 %</div>
+            <div class="insight-lbl">pajamų atneša tik 2 instruktorės</div>
+            <div class="insight-formula">Sketerskienė + Kubilienė = 69 694 €</div>
+          </div>
+          <div class="insight i-amber">
+            <div class="insight-pct amber">76,0 %</div>
+            <div class="insight-lbl">pajamų iš įmonių, ne pavienių asmenų</div>
+            <div class="insight-formula">118 910 € iš 156 500 €</div>
+          </div>
+          <div class="insight i-blue">
+            <div class="insight-pct blue">45,8 %</div>
+            <div class="insight-lbl">metų pajamų sukoncentruota kovo–birželio mėn.</div>
+            <div class="insight-formula">71 661 € iš 156 500 €</div>
+          </div>
+          <div class="insight i-green">
+            <div class="insight-pct green">15,6</div>
+            <div class="insight-lbl">vid. grupės dydis pas Piliponienę E. (kolegų ~8–12)</div>
+            <div class="insight-formula">1 579 dalyviai / 101 mokymai</div>
+          </div>
+        </div>
+        <div class="note-box warn">
+          <strong>Verta patikslinti:</strong> Kriaučeliūnaitė Augustė mokymų turėjo tik sausio–kovo mėn. (6 703 €) ir nuo balandžio dingo iš sąrašo. Liepa–rugpjūtis pajamos krito perpus, palyginti su pavasariu — atostogų sezono efektas, tačiau nuo rugsėjo pardavimai atsigavo ir toliau augo (rugsėjis 14 340 €, spalis 17 360 €, lapkritis 20 984 €), kai mokyklos ir įstaigos vėl pradėjo užsakymus.
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="card" style="margin-bottom:18px;">
+    <div class="card-head"><span class="card-title">📊 Lektorių portfelis pagal programą</span><span class="card-sub">% nuo lektoriaus mokymų skaičiaus</span></div>
+    <div class="card-body" style="padding-bottom:6px;padding-top:10px;">
+      <div style="position:relative;height:320px;"><canvas id="chart-portfolio"></canvas></div>
+      <div id="dt-portfolio-holder" class="dt-wrap"></div>
+      <div class="note-box">
+        <strong>Pastebėjimas:</strong> Sketerskienė Regina išsiskiria iš visų kolegų — 58,6 % jos mokymų sudaro Higienos įgūdžių mokymai (kiti instruktoriai dirba beveik išimtinai su Pirmosios pagalbos mokymais). Tai jos specializacija — kiti lektoriai, tikėtina, tiesiog neturi licencijos vesti šiuos mokymus.
+      </div>
+    </div>
+  </div>
+
+</div>
+</div>
+
+<!-- ============ KONTAKTAI ============ -->
+<div class="d-view" id="dv-kontaktai">
+<div class="page">
+  <div class="page-title">
+    <h1>Komercinės veiklos skyriaus vadovės kontaktai <span>2026 01–11 mėn.</span></h1>
+    <div class="meta">Komercinių mokymų pardavimų vadovės atlikti SF kontaktai (skambučiai/laiškai/el. pašto gijos su priskirtu Answer Status) — <strong>neapima tiesioginių lektorių kontaktų</strong> su įmonėmis, žr. kanalo palyginimą žemiau. Sausio–liepos mėn. Answer Status priskirtas retrospektyviai pagal SF komentarų turinį (žr. metodikos pastabą apačioje).</div>
+  </div>
+
+  <div class="kpi-strip" style="grid-template-columns:repeat(4,1fr);">
+    <div class="kpi c-red">
+      <div class="kpi-lbl">Kontaktų (2026 01–11)</div>
+      <div class="kpi-val red">2 189</div>
+      <div class="kpi-sub">658 unikalių įmonių</div>
+    </div>
+    <div class="kpi c-green">
+      <div class="kpi-lbl">Sutarti mokymai (bent kartą)</div>
+      <div class="kpi-val green">132</div>
+      <div class="kpi-sub">20,1 % įmonių · žr. ar realizavosi žemiau</div>
+    </div>
+    <div class="kpi c-amber">
+      <div class="kpi-lbl">Dabar aktyviose derybose</div>
+      <div class="kpi-val">147</div>
+      <div class="kpi-sub">22,3 % įmonių (naujausias statusas)</div>
+    </div>
+    <div class="kpi c-cyan">
+      <div class="kpi-lbl">Vid. kontaktų iki sėkmės</div>
+      <div class="kpi-val">3,4</div>
+      <div class="kpi-sub">mediana 2 kontaktai</div>
+    </div>
+  </div>
+
+  <div class="row-2">
+    <div class="card">
+      <div class="card-head"><span class="card-title">📞 Kontaktų aktyvumas (01–11 mėn.)</span><span class="card-sub">Komercinių mokymų pardavimų vadovės rezultatai — SF kontaktai ir parduoti mokymai (įmonėms, su kuriomis yra SF kontaktas 01–11 mėn.)</span></div>
+      <div class="card-body" style="padding-bottom:10px;padding-top:10px;">
+        <div style="position:relative;height:200px;"><canvas id="chart-contacts"></canvas></div>
+        <div id="dt-contacts-holder" class="dt-wrap"></div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-head">
+        <span class="card-title">📊 Rezultatų pasiskirstymas</span>
+        <span class="card-sub">658 įmonės · naujausias statusas</span>
+      </div>
+      <div class="card-body" style="padding-top:9px;">
+        <table class="st-table" id="st-status"></table>
+        <div class="note-box" style="margin-top:10px;">
+          Tai <strong>momentinė nuotrauka</strong> — kiekvienai iš 658 įmonių paimtas jos paskutinis (naujausias) žinomas kontakto rezultatas per visą 2026 01–11 mėn. laikotarpį. Pvz., <strong>165 įmonės (25,1%)</strong> — tai įmonės, kurioms pasiūlymas buvo išsiųstas, bet jų paskutinėje gijoje dar nėra naujesnio atnaujinimo (nei sutarta, nei atsisakyta).
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="row-2">
+    <div class="card">
+      <div class="card-head"><span class="card-title">🧭 Kelias iki sėkmės</span><span class="card-sub">Kiek kontaktų prireikė iki „Sutarti mokymai"</span></div>
+      <div class="card-body" style="padding-bottom:6px;padding-top:10px;">
+        <div style="position:relative;height:150px;"><canvas id="chart-path"></canvas></div>
+        <div id="dt-path-holder" class="dt-wrap"></div>
+        <div class="note-box" style="margin-top:10px;">
+          <strong>47 iš 132 (35,6%)</strong> sėkmingų atvejų užsidaro <strong>per pirmą fiksuotą kontaktą</strong> — dažniausiai „šilti" (inbound) užklausimai po naujienlaiškio ar LOGIN konferencijos. Tačiau trečdaliui (34,1%) prireikė 4 ir daugiau kontaktų/gijų — dažniausiai ilgesnio derinimo su biudžetiniais ar didesniais atvejais, kur sprendimas priimamas palaipsniui per kelis mėnesius.
+        </div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-head"><span class="card-title">✅ Ar „Sutarti mokymai" tapo realybe?</span><span class="card-sub">Palyginta su Lektorių mokymų apskaita (LRK_mokymų_apskaita.xlsx)</span></div>
+      <div class="card-body" style="padding-top:9px;">
+        <table class="st-table" id="st-realization"></table>
+        <div class="note-box" style="margin-top:10px;">
+          <strong>57 iš 132 (43,2%)</strong> jau patvirtintai realizavosi — įmonė atsiranda Lektorių mokymų apskaitos Excel faile (LRK_mokymų_apskaita.xlsx, apima visus 2026 01–11 mėn., ne tik nuo rugpjūčio kaip Lektorių grafiko rezervacijų sistema). <strong>37 atvejai</strong> vis dar su statusu „Sutarti mokymai" — tikėtina, kad mokymai dar nevyko arba apskaita tiesiog atsilieka nuo SF. <strong>36 atvejais</strong> procesas po pirminio sutarimo grįžo į derybų/priminimo stadiją (planai pasikeitė, laukiama patvirtinimo), o <strong>2 atvejais</strong> klientas galiausiai nebeaktualizavo poreikio.
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="card" style="margin-bottom:18px; border-top:3px solid var(--black);">
+    <div class="card-head"><span class="card-title">🔀 Pardavimų kanalas: SF kontaktai vs tiesioginiai lektorių ryšiai</span><span class="card-sub">Įmonių mokymai, 2026 01–11 mėn.</span></div>
+    <div class="card-body">
+      <div class="kpi-strip" style="grid-template-columns:repeat(4,1fr); margin-bottom:10px;">
+        <div class="kpi c-red">
+          <div class="kpi-lbl">SF kontaktų kanalas</div>
+          <div class="kpi-val red">33 726 €</div>
+          <div class="kpi-sub">120 mokymų (23,1%) · 1 571 dalyvis</div>
+        </div>
+        <div class="kpi c-blue">
+          <div class="kpi-lbl">Tiesioginiai lektorių ryšiai</div>
+          <div class="kpi-val">85 040 €</div>
+          <div class="kpi-sub">399 mokymai (76,9%) · 4 603 dalyviai</div>
+        </div>
+        <div class="kpi c-green">
+          <div class="kpi-lbl">Viso (įmonių mokymai)</div>
+          <div class="kpi-val green">118 766 €</div>
+          <div class="kpi-sub">519 mokymai · 6 174 dalyviai</div>
+        </div>
+        <div class="kpi c-amber">
+          <div class="kpi-lbl">Unikalios įmonės</div>
+          <div class="kpi-val">73 / 260</div>
+          <div class="kpi-sub">SF žinomos / tik tiesioginės (iš 333)</div>
+        </div>
+      </div>
+      <div style="position:relative;height:170px;"><canvas id="chart-channel"></canvas></div>
+      <div id="dt-channel-holder" class="dt-wrap" style="margin-top:8px;"></div>
+      <div class="note-box">
+        <strong>Didžioji dalis (≈72% pajamų, 77% mokymų) komercinių mokymų verslo ateina per tiesioginius lektorių ryšius</strong> — ne per centralizuotą pardavimų procesą. Tai daugiausia ilgalaikiai/pakartotiniai klientai (ypač Rokiškio r. mokyklos, darželiai, įstaigos), kuriuos lektoriai pasiekia patys. Metodika: įmonė laikoma „SF žinoma", jei bent kartą 2026 01–11 mėn. pasirodo kontaktų sąraše (KM_Act, visos 658 įmonės — nepriklausomai nuo Answer Status rezultato), palyginus su Lektorių mokymų apskaitos (LRK_mokymų_apskaita.xlsx) užsakovų sąrašu. Po pilno sausio–liepos duomenų patikslinimo SF kanalo dalis išaugo nuo anksčiau skaičiuotų ~18% iki ~23–28% — ankstesnis skaičiavimas rėmėsi tik rugpjūčio–lapkričio kontaktų sąrašu. <strong>Svarbu:</strong> šis 118 766 € apima tik Įmonių/organizacijų (JA) segmentą — viršuje esantis „Bendros pajamos" 156 500 € papildomai apima ir fizinius asmenis (FA, ~37,6 tūkst. €) bei vidinius LRK mokymus; žr. JA/FA skilimą mėnesiais PARDAVIMAI skirtuke.
+      </div>
+    </div>
+  </div>
+
+  <div class="row-2-uneven" style="grid-template-columns:1.28fr 0.72fr;">
+    <div class="card">
+      <div class="card-head">
+        <span class="card-title">🎯 Pakartotinio kontakto prioritetas</span>
+        <span class="card-sub">Unikalios įmonės (Salesforce 2026 kontaktų bazė, 658) pagal laiką nuo paskutinių pirktų mokymų</span>
+      </div>
+      <div class="card-body" style="padding-bottom:6px;padding-top:10px;">
+        <div style="position:relative;height:190px;"><canvas id="chart-priority"></canvas></div>
+        <div id="dt-priority-holder" class="dt-wrap"></div>
+        <div class="note-box" style="margin-top:10px;">
+          <strong>SF kontaktų bazė (658 įmonės) — tik 2026 m. (01–11 mėn.).</strong> Tačiau „laikas nuo paskutinio pirkto mokymo" skaičiuojamas lyginant su LRK mokymų apskaita, kuri apima platesnį laikotarpį (2025-09–2026-12) — todėl įmonė, kontaktuota 2026 m., bet paskutinį mokymą pirkusi dar 2025 m. rudenį, gali patekti į „13–24 mėn." kategoriją. Iš 658 įmonių <strong>76 (11,5%)</strong> bent kartą yra pirkusios mokymus; likusios 582 (88,5%) dar nėra tapusios mokančiomis klientėmis arba pavadinimas apskaitoje užfiksuotas kitaip. <strong>10 įmonių</strong> paskutinį kartą pirko prieš 13–24 mėn. — aukščiausias prioritetas pakartotiniam kontaktui.
+        </div>
+      </div>
+    </div>
+    <div class="card">
+      <div class="card-head"><span class="card-title">🏛️ Unikalios įmonės pagal segmentą</span><span class="card-sub">2025–2026 kontaktų bazė</span></div>
+      <div class="card-body" style="padding-bottom:6px;padding-top:10px;">
+        <div style="position:relative;height:190px;"><canvas id="chart-segment"></canvas></div>
+        <div id="dt-segment-holder" class="dt-wrap"></div>
+      </div>
+    </div>
+  </div>
+
+</div>
+
+</div>
+
+<div class="footer">
+  <div><strong>Šaltinis:</strong> PARDAVIMAI — Lektorių grafiko sistema (Rezervacijos); planas iš LP-Verslas-Darbinis.xlsx „Pajamos" lapo, eilutė „Komercinės pajamos"; KONTAKTAI — SF „KM_Act" eksportas, visi 2026 01–11 mėn. kontaktai (324 su tiesiogiai SF-e įvestu Answer Status + 1 865 sugrupuotos į gijas ir priskirtos Answer Status pagal Komentarų turinį sausio–liepos mėn., žr. metodikos pastabą; 235 trumpi/neaiškūs įrašai neskaičiuojami); kanalo palyginimas — LRK_mokymų_apskaita.xlsx (2026 01–11) sulyginta su pilnu KM_Act 658 įmonių sąrašu</div>
+  <div><strong>Metodika (sausio–liepos Answer Status):</strong> šiuo laikotarpiu KMPV Answer Status laukelio SF nepildė, tik rašė laisvo teksto Komentarą — dažnai kaip visą el. laiškų giją su cituojama istorija. Gijos sugrupuotos pagal (Įmonė + el. laiško tema), kiekvienai priskirtas 1 Answer Status pagal paskutinio pranešimo/viso pokalbio turinį, perskaičius rankiniu būdu (ne automatiniu raktažodžių atpažinimu — jis davė tik ~35% tikslumą). Nuo 2026-08 mėn. Answer Status jau pildomas tiesiogiai SF.</div>
+  <div><strong>Atnaujinta:</strong> 2026-12-13</div>
+  <div><strong>Kitas atnaujinimas:</strong> įtraukus gruodžio (12 mėn.) faktą abiejose skiltyse</div>
+</div>
+
+<script>
+function pct(a,b){ if(!b) return '—'; return (a/b*100).toFixed(1).replace('.',',')+'%'; }
+const ff = "'Inter', sans-serif";
+const gc = 'rgba(0,0,0,.05)';
+
+function buildDT(colLabels, rows, withTotal, extraClass){
+  let html = `<table class="dt${extraClass?(' '+extraClass):''}"><tr><th></th>`;
+  colLabels.forEach(l=>html+=`<th>${l}</th>`);
+  if(withTotal) html += '<th>Viso</th>';
+  html += '</tr>';
+  rows.forEach(r=>{
+    html += `<tr><td>${r.label}</td>`;
+    r.values.forEach(v=>html+=`<td>${typeof v==='number'?v.toLocaleString('lt-LT'):v}</td>`);
+    if(withTotal){
+      let totalCell;
+      if(r.totalOverride !== undefined){
+        totalCell = r.totalOverride;
+      } else {
+        totalCell = r.values.reduce((a,b)=> a + (typeof b==='number'?b:0), 0).toLocaleString('lt-LT');
+      }
+      html += `<td><strong>${totalCell}</strong></td>`;
+    }
+    html += '</tr>';
+  });
+  return html + '</table>';
+}
+
+/* ============ PARDAVIMAI ============ */
+const P_MONTHS = ['Sau','Vas','Kov','Bal','Geg','Bir','Lie','Rgp','Rgs','Spa','Lap'];
+const revenueEur   = [6860,10625,20522,22864,14060,14215,7300,7370,14340,17360,20984];
+const revenueCount = [35,48,85,88,68,68,49,37,88,85,91];
+const revenuePart  = [393,453,944,1033,779,832,416,328,994,954,1254];
+const revenuePlan  = [15600,17600,23600,23600,23600,17600,15600,13600,23600,24500,24600];
+const revenueVykd  = revenueEur.map((a,i)=> revenuePlan[i]==null ? null : Math.round(a/revenuePlan[i]*1000)/10);
+
+new Chart(document.getElementById('chart-revenue'), {
+  type:'bar',
+  data:{ labels:P_MONTHS, datasets:[
+    { label:'Planas (€)', data:revenuePlan, backgroundColor:'#EAECEE', borderRadius:4, order:3, yAxisID:'y' },
+    { label:'Pajamos (€)', data:revenueEur, backgroundColor:'#E30613', borderRadius:4, order:2, yAxisID:'y' },
+    { label:'Mokymų sk.', data:revenueCount, type:'line', borderColor:'#1A1A1A', backgroundColor:'#1A1A1A', tension:.3, pointRadius:3, order:1, yAxisID:'y1' }
+  ]},
+  options:{ maintainAspectRatio:false, plugins:{ legend:{ position:'top', labels:{font:{family:ff,size:11.5},boxWidth:11,usePointStyle:true} } },
+    scales:{ y:{ position:'left', grid:{color:gc} }, y1:{ position:'right', grid:{display:false} }, x:{ grid:{display:false} } } }
+});
+document.getElementById('dt-revenue-holder').innerHTML = buildDT(P_MONTHS, [
+  {label:'Planas, €', values:revenuePlan.map(v=>v==null?'–':v)},
+  {label:'Pajamos, €', values:revenueEur},
+  {label:'Vykdymas, %', values:revenueVykd.map(v=>v==null?'–':v.toLocaleString('lt-LT')+' %'), totalOverride:'70,0 %'},
+  {label:'Mokymai, sk.', values:revenueCount},
+  {label:'Dalyviai, sk.', values:revenuePart},
+], true, 'dt-wide');
+
+/* ---- Gruodžio (12 mėn.) eiga: įvyko iki šiol vs patvirtinta likę ---- */
+document.getElementById('dt-forecast-month-holder').innerHTML = buildDT(['Įvyko (iki gr. 11 d.)','Patvirtinta (toliau)'], [
+  {label:'Mokymai, sk.', values:[27,12]},
+  {label:'Dalyviai, sk.', values:[284,140]},
+  {label:'Pajamos, €', values:[4420,2345]},
+], true);
+
+document.getElementById('dt-forecast-type-holder').innerHTML = buildDT(['PP','HG'], [
+  {label:'Mokymai, sk.', values:[26,13]},
+  {label:'Dalyviai, sk.', values:[301,123]},
+  {label:'Pajamos, €', values:[5535,1230]},
+], true);
+
+/* JA vs FA (vs Vidiniai) monthly split - pajamos ir dalyviai, iš LRK_mokymų_apskaita.xlsx */
+const jafaJA_pay  = [3870,8175,16272,20689,10050,9880,4190,3385,9570,14455,18230];
+const jafaFA_pay  = [2990,2450,4250,2175,4010,4335,3110,3985,4770,2905,2635];
+const jafaVID_pay = [0,0,0,0,0,0,0,0,0,0,0];
+const jafaJA_mok  = [18,35,62,76,42,46,31,19,58,65,67];
+const jafaFA_mok  = [17,13,23,11,21,21,16,18,30,17,14];
+const jafaVID_mok = [0,0,0,1,5,1,2,0,0,3,5];
+const jafaJA_dal  = [219,331,734,936,515,587,252,138,709,772,981];
+const jafaFA_dal  = [174,122,210,94,221,238,157,190,285,154,124];
+const jafaVID_dal = [0,0,0,3,43,7,7,0,0,28,36];
+
+new Chart(document.getElementById('chart-jafa'), {
+  type:'bar',
+  data:{ labels:P_MONTHS, datasets:[
+    { label:'JA (įmonės), €', data:jafaJA_pay, backgroundColor:'#E30613', borderRadius:4, stack:'s' },
+    { label:'FA (fiziniai asmenys), €', data:jafaFA_pay, backgroundColor:'#2471A3', borderRadius:4, stack:'s' },
+    { label:'Vidiniai LRK mokymai, €', data:jafaVID_pay, backgroundColor:'#BFC9CA', borderRadius:4, stack:'s' },
+  ]},
+  options:{ maintainAspectRatio:false, plugins:{ legend:{ position:'top', labels:{font:{family:ff,size:11.5},boxWidth:11,usePointStyle:true} } },
+    scales:{ x:{stacked:true,grid:{display:false}}, y:{stacked:true,grid:{color:gc}} } }
+});
+document.getElementById('dt-jafa-holder').innerHTML = buildDT(P_MONTHS, [
+  {label:'JA pajamos, €', values:jafaJA_pay},
+  {label:'JA mokymai, sk.', values:jafaJA_mok},
+  {label:'JA dalyviai, sk.', values:jafaJA_dal},
+  {label:'FA pajamos, €', values:jafaFA_pay},
+  {label:'FA mokymai, sk.', values:jafaFA_mok},
+  {label:'FA dalyviai, sk.', values:jafaFA_dal},
+], true, 'dt-wide');
+
+new Chart(document.getElementById('chart-course'), {
+  type:'bar',
+  data:{ labels:['PP mokymai','Higienos įg.','PP paskaita','Vaikų PP','Kita'],
+    datasets:[{ data:[123876,14734,10875,4325,2690], backgroundColor:'#E30613', borderRadius:4 }] },
+  options:{ maintainAspectRatio:false, indexAxis:'y', plugins:{legend:{display:false}}, scales:{ x:{grid:{color:gc}}, y:{grid:{display:false},ticks:{font:{size:11.5}}} } }
+});
+document.getElementById('dt-course-holder').innerHTML = buildDT(['Sk.','%','€','Dalyviai'], [
+  {label:'Pirmosios pagalbos mokymai', values:[518,'69,8 %','123 876','5 550']},
+  {label:'Higienos įgūdžių mokymai', values:[162,'21,8 %','14 734','1 360']},
+  {label:'PP paskaita/pristatymas', values:[36,'4,9 %','10 875','1 163']},
+  {label:'Vaikų ir kūdikių PP', values:[14,'1,9 %','4 325','179']},
+  {label:'Kita (renginiai, gaivinimo mokymai)', values:[12,'1,6 %','2 690','128']},
+]);
+
+new Chart(document.getElementById('chart-municipality'), {
+  type:'bar',
+  data:{ labels:['Vilniaus m.','Rokiškio r.','Kauno m.','Tauragės r.','Švenčionių r.','Klaipėdos m.','Vilniaus r.','Šilalės r.','Kitos (18 sav.)'],
+    datasets:[{ data:[90,79,36,13,8,6,5,5,24], backgroundColor:'#2471A3', borderRadius:4 }] },
+  options:{ maintainAspectRatio:false, indexAxis:'y', plugins:{legend:{display:false}}, scales:{ x:{grid:{color:gc}}, y:{grid:{display:false},ticks:{font:{size:11.5}}} } }
+});
+document.getElementById('dt-municipality-holder').innerHTML = buildDT(['Mokymai, sk.','€','Dalyviai'], [
+  {label:'Vilniaus m.', values:[90,'22 803','1 334']},
+  {label:'Rokiškio r.', values:[79,'11 409','1 222']},
+  {label:'Kauno m.', values:[36,'9 257','426']},
+  {label:'Tauragės r.', values:[13,'1 590','90']},
+  {label:'Švenčionių r.', values:[8,'2 080','115']},
+  {label:'Klaipėdos m.', values:[6,'1 598','64']},
+  {label:'Vilniaus r.', values:[5,'1 300','57']},
+  {label:'Šilalės r.', values:[5,'1 300','59']},
+  {label:'Kitos (18 savivaldybių)', values:[24,'5 667','324']},
+]);
+
+new Chart(document.getElementById('chart-client'), {
+  type:'doughnut',
+  data:{ labels:['Įmonė, organizacija','Pavieniai asmenys','Vidiniai LRK mokymai'],
+    datasets:[{ data:[118910,37590,0], backgroundColor:['#E30613','#2471A3','#EAECEE'], borderWidth:0 }] },
+  options:{ maintainAspectRatio:false, plugins:{ legend:{ position:'bottom', labels:{font:{family:ff,size:11.5},boxWidth:11,usePointStyle:true,padding:12} } }, cutout:'62%' }
+});
+document.getElementById('dt-client-holder').innerHTML = buildDT(['Sk.','€','Dalyviai'], [
+  {label:'Įmonė, organizacija', values:[532,'118 910','6 331']},
+  {label:'Pavieniai asmenys', values:[198,'37 590','1 961']},
+  {label:'Vidiniai LRK mokymai', values:[12,'0','88']},
+]);
+
+new Chart(document.getElementById('chart-groupsize'), {
+  type:'bar',
+  data:{ labels:['PP paskaita','Vaikų PP','PP mokymai','Higienos įg.'],
+    datasets:[
+      { label:'Vid. grupė (žm.)', data:[32.3,12.8,10.7,8.4], backgroundColor:'#2471A3', borderRadius:4, yAxisID:'y' },
+      { label:'€ / dalyvis', data:[9.4,24.2,22.3,10.8], backgroundColor:'#E67E22', borderRadius:4, yAxisID:'y1' },
+    ] },
+  options:{ maintainAspectRatio:false, plugins:{ legend:{ position:'top', labels:{font:{family:ff,size:11.5},boxWidth:11,usePointStyle:true} } },
+    scales:{ y:{position:'left',grid:{color:gc}}, y1:{position:'right',grid:{display:false}}, x:{grid:{display:false}} } }
+});
+document.getElementById('dt-groupsize-holder').innerHTML = buildDT(['Vid. grupė','Vid. suma € / mokymai','€ / dalyvis'], [
+  {label:'PP paskaita/pristatymas', values:['32,3','302','9,4']},
+  {label:'Vaikų ir kūdikių PP', values:['12,8','309','24,2']},
+  {label:'Pirmosios pagalbos mokymai', values:['10,7','239','22,3']},
+  {label:'Higienos įgūdžių mokymai', values:['8,4','91','10,8']},
+]);
+
+/* Instructors status-style table */
+const instructors = [
+  {name:'Sketerskienė Regina', count:256, eur:35008, part:2406, color:'#1E8449'},
+  {name:'Kubilienė Aušra', count:154, eur:34686, part:1693, color:'#2471A3'},
+  {name:'Piliponienė Eglė', count:101, eur:31198, part:1579, color:'#17A589'},
+  {name:'Visockienė Daiva', count:68, eur:17745, part:893, color:'#D4AC0D'},
+  {name:'Kalinaitis Egidijus', count:51, eur:13240, part:640, color:'#E67E22'},
+  {name:'Urbutienė Alvyda', count:46, eur:7880, part:405, color:'#7F8C8D'},
+  {name:'Kriaučeliūnaitė Augustė', count:25, eur:6703, part:261, color:'#E30613', note:'tik sau–kov'},
+  {name:'Zabelavičienė Jolanta', count:23, eur:5345, part:223, color:'#BFC9CA'},
+  {name:'Koroliova Julija', count:18, eur:4695, part:280, color:'#566573'},
+];
+const totalEur = 156500;
+const maxIns = Math.max(...instructors.map(i=>i.eur));
+let stInsHtml = instructors.map(ins=>{
+  const w = (ins.eur/maxIns*100).toFixed(1);
+  return `<tr>
+    <td><span class="st-dot" style="background:${ins.color}"></span>${ins.name}${ins.note?` <span style="font-size:11px;color:var(--gray-50)">(${ins.note})</span>`:''}
+      <div style="font-size:11.5px;color:var(--gray-50);margin-left:16px;">${ins.count} mok. · ${ins.part.toLocaleString('lt-LT')} dalyvių</div></td>
+    <td class="st-count">${ins.eur.toLocaleString('lt-LT')} €</td>
+    <td class="st-pct">${pct(ins.eur,totalEur)}</td>
+    <td class="st-bar-td"><div class="st-bar-bg"><div class="st-bar-fg" style="width:${w}%;background:${ins.color}"></div></div></td>
+  </tr>`;
+}).join('');
+stInsHtml += `<tr class="st-total"><td><strong>IŠ VISO</strong></td><td class="st-count">${totalEur.toLocaleString('lt-LT')} €</td><td class="st-pct">—</td><td></td></tr>`;
+document.getElementById('st-instructors').innerHTML = stInsHtml;
+
+/* Instructor portfolio by course (100% stacked) */
+const portfolioCourses = ['Pirmosios pagalbos mokymai','Higienos įgūdžių mokymai','PP paskaita/pristatymas','Vaikų ir kūdikių PP','Kita'];
+const portfolioColors  = ['#E30613','#2471A3','#E67E22','#D4AC0D','#7F8C8D'];
+const portfolioData = [
+  {name:'Sketerskienė Regina', pct:[40.2,58.6,0.4,0.0,0.8], counts:[103,150,1,0,2]},
+  {name:'Kubilienė Aušra', pct:[92.2,0.0,7.1,0.0,0.6], counts:[142,0,11,0,1]},
+  {name:'Piliponienė Eglė', pct:[88.1,0.0,10.9,1.0,0.0], counts:[89,0,11,1,0]},
+  {name:'Visockienė Daiva', pct:[83.8,0.0,8.8,4.4,2.9], counts:[57,0,6,3,2]},
+  {name:'Kalinaitis Egidijus', pct:[88.2,0.0,9.8,2.0,0.0], counts:[45,0,5,1,0]},
+  {name:'Urbutienė Alvyda', pct:[63.0,26.1,0.0,0.0,10.9], counts:[29,12,0,0,5]},
+  {name:'Kriaučeliūnaitė Augustė', pct:[88.0,0.0,0.0,12.0,0.0], counts:[22,0,0,3,0]},
+  {name:'Zabelavičienė Jolanta', pct:[91.3,0.0,0.0,8.7,0.0], counts:[21,0,0,2,0]},
+  {name:'Koroliova Julija', pct:[55.6,0.0,11.1,22.2,11.1], counts:[10,0,2,4,2]},
+];
+new Chart(document.getElementById('chart-portfolio'), {
+  type:'bar',
+  data:{
+    labels: portfolioData.map(d=>d.name),
+    datasets: portfolioCourses.map((c,i)=>({
+      label:c,
+      data: portfolioData.map(d=>d.pct[i]),
+      backgroundColor: portfolioColors[i],
+      borderRadius:2,
+    }))
+  },
+  options:{
+    maintainAspectRatio:false,
+    indexAxis:'y',
+    plugins:{ legend:{ position:'top', labels:{font:{family:ff,size:11.5},boxWidth:11,usePointStyle:true} },
+      tooltip:{ callbacks:{ label: ctx => `${ctx.dataset.label}: ${ctx.raw}%` } } },
+    scales:{
+      x:{ stacked:true, min:0, max:100, ticks:{ callback:v=>v+'%' }, grid:{color:gc} },
+      y:{ stacked:true, grid:{display:false}, ticks:{font:{size:12}} }
+    }
+  }
+});
+document.getElementById('dt-portfolio-holder').innerHTML = buildDT(portfolioCourses, portfolioData.map(d=>({
+  label: d.name,
+  values: d.counts.map(c=> c===0 ? '–' : c)
+})));
+
+/* ============ KONTAKTAI ============ */
+/* Rebuilt 2026-12 from SF KM_Act raw export: 2189 kontaktų (324 tiesiogiai SF + 1865 klasifikuotos gijos), 658 unikalių įmonių, 2026-01–11 */
+const C_MONTHS = ['Sau','Vas','Kov','Bal','Geg','Bir','Lie','Rgp','Rgs','Spa','Lap'];
+const contactsTotal  = [128,206,242,316,217,271,165,177,121,238,108];
+const contactsSutarti= [21,18,38,42,40,22,6,18,8,44,6];
+/* Komercinių mokymų pardavimų vadovės parduoti mokymai, vnt. — SF kontaktų kanalo mokymai mėnesiais (LRK_mokymų_apskaita, įmonė turi KM_Act kontaktą), žr. Pardavimų kanalo kortelę */
+const contactsSold   = [2,12,12,5,15,13,3,6,15,17,20];
+
+new Chart(document.getElementById('chart-contacts'), {
+  type:'bar',
+  data:{ labels:C_MONTHS, datasets:[
+    { label:'Kontaktai', data:contactsTotal, backgroundColor:'#E30613', borderRadius:4, order:2, yAxisID:'y' },
+    { label:'Parduoti mokymai, vnt.', data:contactsSold, type:'line', borderColor:'#1A1A1A', borderWidth:2, backgroundColor:'#fff', tension:0, pointRadius:5, pointBackgroundColor:'#fff', pointBorderColor:'#1A1A1A', pointBorderWidth:2, order:1, yAxisID:'y1' }
+  ]},
+  options:{ maintainAspectRatio:false, plugins:{ legend:{ position:'top', labels:{font:{family:ff,size:11.5},boxWidth:11,usePointStyle:true} } },
+    scales:{ x:{grid:{display:false}}, y:{position:'left',grid:{color:gc}}, y1:{position:'right',grid:{display:false},min:0} } }
+});
+document.getElementById('dt-contacts-holder').innerHTML = buildDT(C_MONTHS, [
+  {label:'Kontaktai', values:contactsTotal},
+  {label:'Sutarti mokymai', values:contactsSutarti},
+  {label:'Parduoti mokymai, vnt.', values:contactsSold},
+], true, 'dt-wide');
+
+/* Status breakdown — 658 unikalios įmonės, NAUJAUSIAS (latest) statusas kiekvienai */
+const ST_ROWS = [
+  {name:'Išsiųstas pasiūlymas', v:165, color:'#E67E22'},
+  {name:'Derybos', v:147, color:'#D4AC0D'},
+  {name:'Perskambinti', v:144, color:'#17A589'},
+  {name:'Sutarti mokymai', v:89, color:'#1E8449'},
+  {name:'Neaktualu / nedomina', v:53, color:'#95A5A6'},
+  {name:'Atsisakė', v:39, color:'#E30613'},
+  {name:'Kita (nekėlė, neatitinka, neprileidžia)', v:21, color:'#BFC9CA'},
+];
+const stTotal = 658;
+const maxSt = Math.max(...ST_ROWS.map(r=>r.v));
+let stHtml = ST_ROWS.map(r=>{
+  const w=(r.v/maxSt*100).toFixed(1);
+  return `<tr><td><span class="st-dot" style="background:${r.color}"></span>${r.name}</td>
+    <td class="st-count">${r.v}</td><td class="st-pct">${pct(r.v,stTotal)}</td>
+    <td class="st-bar-td"><div class="st-bar-bg"><div class="st-bar-fg" style="width:${w}%;background:${r.color}"></div></div></td></tr>`;
+}).join('');
+stHtml += `<tr class="st-total"><td><strong>IŠ VISO (unikalios įmonės)</strong></td><td class="st-count">${stTotal}</td><td class="st-pct">—</td><td></td></tr>`;
+document.getElementById('st-status').innerHTML = stHtml;
+
+/* Kelias iki sėkmės: kiek kontaktų/gijų prireikė 132 įmonėms, pasiekusioms "Sutarti mokymai" */
+new Chart(document.getElementById('chart-path'), {
+  type:'bar',
+  data:{ labels:['1 kontaktas','2 kontaktai','3 kontaktai','4+ kontaktai'],
+    datasets:[{ data:[47,23,17,45], backgroundColor:'#1E8449', borderRadius:4 }] },
+  options:{ maintainAspectRatio:false, indexAxis:'y', plugins:{legend:{display:false}},
+    scales:{ x:{grid:{color:gc}}, y:{grid:{display:false}} } }
+});
+document.getElementById('dt-path-holder').innerHTML = buildDT(['Įmonių sk.','%'], [
+  {label:'1 kontaktas', values:[47,'35,6 %']},
+  {label:'2 kontaktai', values:[23,'17,4 %']},
+  {label:'3 kontaktai', values:[17,'12,9 %']},
+  {label:'4+ kontaktai', values:[45,'34,1 %']},
+]);
+
+/* Ar "Sutarti mokymai" (132 atvejai) tapo realybe - palyginta su Lektorių mokymų apskaita (LRK_mokymų_apskaita.xlsx, 2026 01-11) pagal įmonės pavadinimą */
+const REAL_ROWS = [
+  {name:'Realizavosi (yra Lektorių mokymų apskaitoje)', v:57, color:'#1E8449'},
+  {name:'Statusas vis dar „Sutarti mokymai" (tikėtina, dar neįvyko)', v:37, color:'#2471A3'},
+  {name:'Grįžo į derybų/priminimo stadiją', v:36, color:'#D4AC0D'},
+  {name:'Nebeaktualu', v:2, color:'#E30613'},
+];
+const realTotal = 132;
+let realHtml = REAL_ROWS.map(r=>{
+  const w=(r.v/realTotal*100).toFixed(1);
+  return `<tr><td><span class="st-dot" style="background:${r.color}"></span>${r.name}</td>
+    <td class="st-count">${r.v}</td><td class="st-pct">${pct(r.v,realTotal)}</td>
+    <td class="st-bar-td"><div class="st-bar-bg"><div class="st-bar-fg" style="width:${w}%;background:${r.color}"></div></div></td></tr>`;
+}).join('');
+realHtml += `<tr class="st-total"><td><strong>IŠ VISO (sutarti mokymai)</strong></td><td class="st-count">${realTotal}</td><td class="st-pct">—</td><td></td></tr>`;
+document.getElementById('st-realization').innerHTML = realHtml;
+
+/* Pardavimų kanalas: SF vs tiesioginiai lektorių kontaktai (2026 01-11, įmonių mokymai) - % pasiskirstymas, nes vienetai skirtingi (€/vnt./žm.) */
+new Chart(document.getElementById('chart-channel'), {
+  type:'bar',
+  data:{ labels:['Mokymai, vnt.','Pajamos, €','Dalyviai','Unikalios įmonės'],
+    datasets:[
+      { label:'SF kontaktų kanalas', data:[23.1,28.4,25.4,21.9], backgroundColor:'#E30613', borderRadius:4 },
+      { label:'Tiesioginiai lektorių ryšiai', data:[76.9,71.6,74.6,78.1], backgroundColor:'#1A1A1A', borderRadius:4 }
+    ] },
+  options:{ maintainAspectRatio:false, indexAxis:'y', scales:{ x:{stacked:true,max:100,grid:{color:gc},ticks:{callback:v=>v+'%'}}, y:{stacked:true,grid:{display:false}} },
+    plugins:{ legend:{ position:'top', labels:{font:{family:ff,size:11.5},boxWidth:11,usePointStyle:true} },
+      tooltip:{ callbacks:{ label:ctx=>`${ctx.dataset.label}: ${ctx.parsed.x}%` } } } }
+});
+document.getElementById('dt-channel-holder').innerHTML = buildDT(['SF kanalas','%','Tiesioginiai','%','Viso'], [
+  {label:'Mokymai, vnt.', values:[120,'23,1 %',399,'76,9 %',519]},
+  {label:'Pajamos, €', values:['33 726','28,4 %','85 040','71,6 %','118 766']},
+  {label:'Dalyviai', values:[1571,'25,4 %',4603,'74,6 %',6174]},
+  {label:'Unikalios įmonės', values:[73,'21,9 %',260,'78,1 %',333]},
+], false, 'dt-wide');
+
+/* Priority bucket (time since last training, unique companies) */
+new Chart(document.getElementById('chart-priority'), {
+  type:'bar',
+  data:{ labels:['Nėra parduota mokymų','13–24 mėn. (aukštas prior.)','7–12 mėn. (pagr. langas)','0–3 mėn. (per anksti)','4–6 mėn. (lengvas primin.)'],
+    datasets:[{ data:[582,10,25,27,14], backgroundColor:['#7F8C8D','#E30613','#E67E22','#BFC9CA','#D4AC0D'], borderRadius:4 }] },
+  options:{ maintainAspectRatio:false, indexAxis:'y', plugins:{legend:{display:false}}, scales:{ x:{grid:{color:gc}}, y:{grid:{display:false},ticks:{font:{size:11.5}}} } }
+});
+document.getElementById('dt-priority-holder').innerHTML = buildDT(['Įmonių sk.','%'], [
+  {label:'0–3 mėn. - per anksti', values:[27,'4,1 %']},
+  {label:'4–6 mėn. - lengvas priminimas', values:[14,'2,1 %']},
+  {label:'7–12 mėn. - pagrindinis langas', values:[25,'3,8 %']},
+  {label:'13–24 mėn. - aukštas prioritetas', values:[10,'1,5 %']},
+  {label:'Nėra parduota mokymų', values:[582,'88,5 %']},
+]);
+
+/* Segment breakdown donut (unique companies, 2025-2026) */
+new Chart(document.getElementById('chart-segment'), {
+  type:'doughnut',
+  data:{ labels:['Verslas','Viešasis sektorius','NVO'],
+    datasets:[{ data:[533,186,22], backgroundColor:['#E30613','#2471A3','#D4AC0D'], borderWidth:0 }] },
+  options:{ maintainAspectRatio:false, plugins:{ legend:{ position:'bottom', labels:{font:{family:ff,size:11.5},boxWidth:11,usePointStyle:true,padding:12} } }, cutout:'62%' }
+});
+document.getElementById('dt-segment-holder').innerHTML = buildDT(['Įmonių sk.','%'], [
+  {label:'Verslas', values:[533,'72,3 %']},
+  {label:'Viešasis sektorius', values:[186,'25,2 %']},
+  {label:'NVO', values:[22,'3,0 %']},
+]);
+
+function switchTab(key, el){
+  document.querySelectorAll('.d-view').forEach(v=>v.classList.remove('active'));
+  document.querySelectorAll('.seg-btn').forEach(t=>t.classList.remove('active'));
+  document.getElementById('dv-'+key).classList.add('active');
+  el.classList.add('active');
+}
+</script>
+</body>
+</html>
